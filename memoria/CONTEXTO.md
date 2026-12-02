@@ -187,7 +187,7 @@ O zRAM foi removido da VM no fim. O artigo foi atualizado (Tabela 3 com coluna L
 
 ## 9. Próximo passo imediato
 
-**Artigo: versão revisada pronta** (duas rodadas de correções de rigor + E1 com zRAM; autores: Calvin Silva, João Medeiros e Pedro Jucewicz) em `artigo/` (`artigo.tex`, `artigo.pdf`, `artigo_overleaf.zip` para Overleaf → Upload Project).
+**Artigo: versão revisada pronta** (três rodadas de correções de rigor + E1 com zRAM; autores: Calvin Silva, João Medeiros e Pedro Jucewicz) em `artigo/` (`artigo.tex`, `artigo.pdf`, `artigo_overleaf.zip` para Overleaf → Upload Project).
 O PDF tem 3 páginas no total (texto ~2,3; o limite de 3 não conta figuras, tabelas e referências), em duas colunas, compilado com pdflatex. As citações das fontes online foram conferidas.
 Pendências do aluno: (1) [feito] autores; (2) conferir capítulo/seção dos livros Silberschatz (cap. 10) e Tanenbaum (seç. 10.8), ou tirar as citações;
 (3) revisar a Discussão. Depois: gerar o PDF final e entregar no Moodle; remover `/etc/sudoers.d/90-lab-memoria` da VM `lab-memoria` (ou apagar a VM).

@@ -3,7 +3,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[brazil]{babel}
-\usepackage[a4paper,margin=1.8cm,columnsep=0.6cm]{geometry}
+\usepackage[a4paper,margin=1.6cm,columnsep=0.6cm]{geometry}
 \usepackage{mathptmx}
 \renewcommand{\ttdefault}{lmtt}
 \usepackage{microtype}
@@ -105,7 +105,9 @@ um aplicativo em cache no Android). No Android, oito aplicativos são abertos e 
 Para isolar o efeito do zRAM, o E1 do Linux foi repetido com um zRAM igual ao do Android (3~GB, lz4),
 mantendo o restante da configuração.
 Um monitor registra \texttt{/proc/meminfo} e PSI a cada segundo; as mortes vêm do \texttt{dmesg} (kernel)
-e do \texttt{logcat} (lmkd). \textbf{E2} aloca blocos de 1~MiB sem escrever neles (primeiro programa do
+e do \texttt{logcat} (lmkd). Como o evento dura menos de 1~s no Linux, a memória disponível na primeira
+morte foi estimada como o \texttt{MemAvailable} medido antes do teste menos o que o \texttt{oom\_test}
+havia alocado até o instante da morte (o \texttt{oom\_test} registra o tempo em milissegundos). \textbf{E2} aloca blocos de 1~MiB sem escrever neles (primeiro programa do
 tutorial 4.1), no modo de \emph{overcommit} padrão e no modo~2. O código, os dados e os
 scripts estão no repositório do trabalho\footnote{\url{https://github.com/jucewicz/labsisop-buildroot},
 pasta \texttt{memoria/}.}.
@@ -141,25 +143,26 @@ já havia consumido toda a memória disponível. Com o zRAM ligado, o padrão se
 vítimas, na mesma ordem, e a primeira morte só quando a RAM \emph{e} o zRAM se esgotaram (restavam
 5--28~MiB nos dois juntos); o \texttt{oom\_test} chegou a 6,5~GB. No Android, a primeira morte veio com 717--785~MiB
 ainda disponíveis: ${\approx}\,40\%$ dos ${\approx}\,1.860$~MiB disponíveis no início do teste
-(${\approx}\,19\%$ da RAM), e o zRAM ainda tinha pelo menos 2,3 dos 2,9~GiB livres. O lmkd matou 57--63 processos, na ordem dos níveis de adj, do cache (985--900) até o
+(${\approx}\,19\%$ da RAM), e o zRAM tinha 2,3--2,5 dos 2,9~GiB livres nas amostras mais próximas. O lmkd matou 57--63 processos, na ordem dos níveis de adj, do cache (985--900) até o
 primeiro plano (0), incluindo a tela inicial. O zRAM encheu (2,9~GB). O lmkd \emph{nunca} matou o
 \texttt{oom\_test}: quem o encerrou foi o OOM killer do kernel. Os motivos registrados pelo lmkd foram
 marcas d'água violadas e \emph{swap} baixo.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{fig_e1_run1.png}
+\includegraphics[width=0.88\textwidth]{fig_e1_run1.png}
 \caption{E1 (repetição 1). Curva: memória alocada pelo \texttt{oom\_test}. Esquerda (Linux): linhas
 tracejadas são as mortes pelo OOM killer do kernel (vítimas com adj~900 em vermelho). Direita (Android):
 cada ponto é uma morte pelo lmkd, na altura do \texttt{oom\_score\_adj} da vítima (eixo direito); a linha
 preta é a morte do \texttt{oom\_test} pelo kernel; os 3255~MiB indicados são o RSS do processo (páginas na RAM)
-nesse instante, enquanto a curva mostra o total alocado (5,9~GB), cujo restante estava no zRAM.}
+nesse instante, enquanto a curva mostra o total alocado (5,9~GB), cujo restante estava no \emph{swap} (zRAM): a tabela do OOM killer no \texttt{dmesg} registra
+${\approx}\,2{,}7$~GiB do processo em \emph{swap}.}
 \label{fig:e1}
 \end{figure*}
 
 \begin{table}[t]
 \centering\small
-\caption{E1: falta de memória (3 repetições; no Linux, vítimas em adj 900; valores na 1ª morte).}
+\caption{E1: falta de memória (3 repetições; no Linux, vítimas em adj 900).}
 \label{tab:e1}
 \footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lccc@{}}
@@ -168,10 +171,10 @@ nesse instante, enquanto a curva mostra o total alocado (5,9~GB), cujo restante 
 \midrule
 Quem mata & kernel & kernel & lmkd + kernel \\
 RAM disp.\ na 1ª morte & ${\approx}\,0$ & ${\approx}\,0$ & 717--785 MiB \\
-zRAM livre na 1ª morte & -- & ${\approx}\,0$ & ${\geq}\,2{,}3$ GiB \\
-Processos mortos & 4 & 4 & 57--63 \\
+zRAM livre na 1ª morte & -- & ${\approx}\,0$ & 2,3--2,5 GiB \\
+Mortos pelo lmkd & -- & -- & 57--63 \\
+Mortos pelo kernel & 4 & 4 & 1 (\texttt{oom\_test}) \\
 Critério & tam.\ + adj & tam.\ + adj & adj \\
-Quem mata o \texttt{oom\_test} & kernel & kernel & kernel \\
 \texttt{oom\_test} alocou & 3,7 GB & 6,5 GB & 5,9 GB \\
 \bottomrule
 \end{tabular}
@@ -233,8 +236,9 @@ substituída nas versões recentes pela \emph{maple tree}~\cite{maple}.
 As limitações são: o uso de emulador e VM, e não de um celular real; o \texttt{oom\_test}, que não é um
 aplicativo e cujas páginas quase vazias comprimem muito melhor no zRAM do que dados reais; kernels de
 versões diferentes (6.8 e 6.12); e apenas três repetições por experimento. Além disso, a comparação é
-entre as configurações completas de cada sistema: o zRAM e a arquitetura foram isolados, mas outras
-diferenças (marcas d'água, versão do kernel) não.
+entre as configurações completas de cada sistema: a influência do zRAM e da arquitetura foi
+investigada com experimentos adicionais, mas outras diferenças (marcas d'água, versão do kernel) não
+foram isoladas. A memória na primeira morte é uma estimativa, e o monitor amostra só a cada 1~s.
 
 \footnotesize
 \begin{thebibliography}{99}
