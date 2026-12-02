@@ -182,5 +182,7 @@ Resumo: **`tutoriais/RESUMO_TUTORIAIS.md`**; logs em `tutoriais/resultados/`; fo
 
 ## 9. Próximo passo imediato
 
-Os experimentos e os tutoriais estão feitos (6.1, 6.2 e 6.3). Próximo: **escrever o artigo** (seção 7), usando `resultados/ANALISE_LINUX_ANDROID.md`
-e `resultados/REFERENCIAS_CONFERIDAS.md`. Opcional antes: o E3 (Zygote). No fim: remover `/etc/sudoers.d/90-lab-memoria` da VM `lab-memoria` (ou apagar a VM).
+**Artigo: 1ª versão pronta** em `artigo/` (`artigo.tex`, `artigo.pdf`, `artigo_overleaf.zip` para Overleaf → Upload Project).
+Tem 3 páginas no total (com figura, tabelas e referências), em duas colunas, compilado com pdflatex. As citações das fontes online foram conferidas.
+Pendências do aluno: (1) nome completo e integrantes em `\author`; (2) conferir capítulo/seção dos livros Silberschatz (cap. 10) e Tanenbaum (seç. 10.8), ou tirar as citações;
+(3) revisar a Discussão. Depois: gerar o PDF final e entregar no Moodle; remover `/etc/sudoers.d/90-lab-memoria` da VM `lab-memoria` (ou apagar a VM).

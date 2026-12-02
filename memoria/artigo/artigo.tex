@@ -1,0 +1,279 @@
+\documentclass[10pt,twocolumn,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage[a4paper,margin=1.8cm,columnsep=0.6cm]{geometry}
+\usepackage{mathptmx}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\setlength{\parskip}{0pt}
+\renewcommand{\arraystretch}{1.1}
+
+\title{\textbf{Quem morre quando a memória acaba?\\Políticas de falta de memória no Linux e no Android}}
+\author{Pedro Jucewicz% TODO: nome completo e demais integrantes do grupo
+\\ \small Laboratório de Sistemas Operacionais -- PUCRS}
+\date{Dezembro de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+O Android usa o kernel Linux, mas reage à falta de memória de forma muito diferente de uma distribuição Linux
+de servidor. Este trabalho investiga \emph{quem decide qual processo morre, quando e por quê} nos dois sistemas,
+executando os mesmos programas de estresse em uma VM Ubuntu 24.04 e em um emulador Android~17, ambos ARM64
+com 4~GB de RAM. No Linux, o OOM killer do kernel só agiu com a memória disponível esgotada e matou 1 a 4 processos;
+no Android, o \emph{lmkd}, em espaço de usuário, começou a matar com cerca de 40\% da memória ainda disponível,
+em ordem estrita de importância para o usuário, encerrando 57--63 aplicativos. Os resultados mostram o mesmo
+mecanismo do kernel configurado com políticas distintas, coerentes com os objetivos de cada sistema.
+\end{abstract}
+
+\section{Introdução}
+A gerência de memória é um dos subsistemas mais transparentes ao usuário: paginação, \emph{swap} e
+recuperação de páginas acontecem sem que ele perceba~\cite{silberschatz}. A transparência acaba quando a
+memória se esgota e algum processo precisa ser encerrado. Essa decisão depende de política, e não só de
+mecanismo. O Android é um caso interessante para estudá-la porque roda sobre o kernel
+Linux~\cite{tanenbaum}, mas atende outro contexto: um aparelho móvel, com armazenamento \emph{flash},
+bateria, e um usuário que interage com um aplicativo por vez.
+
+Este trabalho parte dos tutoriais 4.1 e 4.2 da disciplina e investiga a pergunta: \textbf{quando a memória
+acaba, quem decide quem morre, quando e por quê, no Linux e no Android?} A hipótese é que os dois usam o
+mesmo mecanismo do kernel (\texttt{oom\_score\_adj}, OOM killer), mas com políticas diferentes, justificadas
+pelos objetivos de cada sistema.
+
+\section{Fundamentação}
+\textbf{Linux.} O kernel promete memória virtual além da física (\emph{overcommit}). No modo padrão
+(\texttt{overcommit\_memory}=0), uma heurística recusa só pedidos obviamente exagerados; no modo 1, aceita
+tudo; no modo 2, o total prometido (\texttt{Committed\_AS}) não pode passar de \texttt{CommitLimit} =
+\emph{swap} + 50\% da RAM, e o erro aparece na alocação em vez de matar o processo~\cite{overcommit}.
+As páginas só ocupam RAM quando são tocadas pela primeira vez. Quando a RAM acaba, o kernel tenta recuperar
+páginas, e só se essa recuperação falhar chama o OOM killer~\cite{gorman}. Este escolhe a vítima pela
+``badness'', proporcional à memória do processo (RSS, \emph{swap} e tabelas de páginas) somada ao ajuste
+\texttt{oom\_score\_adj}, entre $-1000$ e $1000$~\cite{linuxsrc}. A pressão de memória pode ser medida
+pelo PSI (\emph{Pressure Stall Information}), que contabiliza o tempo em que as tarefas ficam paradas
+esperando memória~\cite{psi}.
+
+\textbf{Android.} Os aplicativos são criados por \emph{fork} do processo Zygote, que pré-carrega o
+\emph{framework}; com isso, a maior parte das páginas de código e recursos é compartilhada entre os
+processos~\cite{adoverview}. O sistema mantém aplicativos que o usuário deixou em segundo plano como
+processos \emph{em cache}, para reabri-los rápido, e os encerra quando precisa de memória~\cite{adoverview,
+adlifecycle}. Cada processo recebe um \texttt{oom\_score\_adj} conforme sua importância para o usuário:
+${\geq}\,900$ para cache, 500 para serviço, 200 para serviço em primeiro plano e 0 para o aplicativo em
+uso~\cite{adkswapd}. Quem mata é o \emph{lmkd}, um \emph{daemon} em espaço de usuário que substituiu o
+antigo driver do kernel e usa monitores PSI para detectar pressão~\cite{lmkd}. A memória anônima vai para
+o \emph{zRAM}, um dispositivo de bloco comprimido na própria RAM usado como \emph{swap}~\cite{zram,adreclaim}.
+
+\section{Metodologia}
+Os tutoriais 4.1 e 4.2 foram executados no Buildroot da disciplina (Linux 4.13, i686, QEMU). A investigação
+comparativa usou dois sistemas ARM64 no mesmo computador (Apple M5), com 4~GB de RAM e 2 CPUs
+(Tabela~\ref{tab:amb}). O emulador do Android~17 não aceita menos de 4~GB, então a VM Linux foi ajustada
+para o mesmo valor. O \emph{swap} em arquivo do Ubuntu foi desligado; o zRAM do Android foi mantido, por
+ser parte da sua política. Cada experimento foi repetido 3 vezes; no Android, com \emph{boot} frio a cada
+repetição.
+
+\begin{table}[t]
+\centering\small
+\caption{Ambientes da comparação.}
+\label{tab:amb}
+\begin{tabularx}{\columnwidth}{@{}lXX@{}}
+\toprule
+ & \textbf{Linux} & \textbf{Android} \\
+\midrule
+Sistema & Ubuntu 24.04.5 Server & Android 17 (API 37) \\
+Kernel & 6.8.0-151 & 6.12.81-android16 \\
+Virtualização & VirtualBox 7.2 & Android Emulator \\
+RAM / CPU & 4 GB / 2 & 4 GB / 2 \\
+Página & 4 KiB & 4 KiB \\
+\emph{Swap} & desligado & zRAM 3 GB (lz4) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Foram realizados três experimentos. \textbf{E0} registra a configuração de memória (\texttt{/proc/sys/vm},
+\emph{swap}, zRAM, PSI). \textbf{E1} provoca falta de memória com o programa indicado pelo professor, que
+aloca blocos de 1~MiB e escreve um byte por página (\texttt{oom\_test}), sempre com \texttt{oom\_score\_adj}
+0. No Linux, rodam antes três ``vítimas'' de 300~MiB, primeiro com adj~0 e depois com adj~900 (o valor de
+um aplicativo em cache no Android). No Android, oito aplicativos são abertos e deixados em segundo plano.
+Um monitor registra \texttt{/proc/meminfo} e PSI a cada segundo; as mortes vêm do \texttt{dmesg} (kernel)
+e do \texttt{logcat} (lmkd). \textbf{E2} aloca blocos de 1~MiB sem escrever neles (primeiro programa do
+tutorial 4.1), no modo de \emph{overcommit} padrão e no modo~2. O código, os dados e os
+scripts estão no repositório do trabalho\footnote{\url{https://github.com/jucewicz/labsisop-buildroot},
+pasta \texttt{memoria/}.}.
+
+\section{Resultados}
+\textbf{E0.} Os parâmetros diferem justamente nos pontos de política (Tabela~\ref{tab:e0}). O Android usa
+\emph{overcommit} sempre aceito, zRAM, marcas d'água de memória dez vezes mais afastadas (o \emph{kswapd}
+acorda mais cedo~\cite{vmsysctl}) e leitura do \emph{swap} uma página por vez. Com o sistema ocioso, o
+Android já tinha cerca de 200~GB de memória virtual prometida em 4~GB de RAM.
+
+\begin{table}[t]
+\centering\small
+\caption{E0: configuração de memória em repouso.}
+\label{tab:e0}
+\begin{tabularx}{\columnwidth}{@{}Xrr@{}}
+\toprule
+\textbf{Parâmetro} & \textbf{Linux} & \textbf{Android} \\
+\midrule
+\texttt{overcommit\_memory} & 0 & 1 \\
+\texttt{Committed\_AS} & 0,23 GB & 194--203 GB \\
+\texttt{watermark\_scale\_factor} & 10 & 104 \\
+\texttt{page-cluster} & 3 & 0 \\
+\texttt{max\_map\_count} & 1\,048\,576 & 65\,530 \\
+Matador em esp. de usuário & nenhum & lmkd \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{E1.} A Figura~\ref{fig:e1} e a Tabela~\ref{tab:e1} resumem as três repetições, que tiveram o mesmo
+padrão. No Linux, com as vítimas em adj~0 morreu apenas o \texttt{oom\_test} (o maior processo); com adj~900,
+morreram as três vítimas e depois o \texttt{oom\_test}. A primeira morte ocorreu quando o \texttt{oom\_test}
+já havia consumido toda a memória disponível. No Android, a primeira morte veio com 717--785~MiB
+(${\approx}\,40\%$) ainda disponíveis. O lmkd matou na ordem dos níveis de adj, do cache (985--900) até o
+primeiro plano (0), incluindo a tela inicial. O zRAM encheu (2,9~GB). O lmkd \emph{nunca} matou o
+\texttt{oom\_test}: quem o encerrou foi o OOM killer do kernel. Os motivos registrados pelo lmkd foram
+marcas d'água violadas e \emph{swap} baixo.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_e1_run1.png}
+\caption{E1 (repetição 1). Curva: memória alocada pelo \texttt{oom\_test}. Esquerda (Linux): linhas
+tracejadas são as mortes pelo OOM killer do kernel (vítimas com adj~900 em vermelho). Direita (Android):
+cada ponto é uma morte pelo lmkd, na altura do \texttt{oom\_score\_adj} da vítima (eixo direito); a linha
+preta é a morte do \texttt{oom\_test} pelo kernel.}
+\label{fig:e1}
+\end{figure*}
+
+\begin{table}[t]
+\centering\small
+\caption{E1: falta de memória (3 repetições).}
+\label{tab:e1}
+\begin{tabularx}{\columnwidth}{@{}lXX@{}}
+\toprule
+ & \textbf{Linux} (adj 900) & \textbf{Android} \\
+\midrule
+Quem mata & kernel & lmkd, depois kernel \\
+Disponível na 1ª morte & ${\approx}\,0$ & 717--785 MiB \\
+Processos mortos & 4 & 57--63 \\
+Critério & tamanho + adj & adj (importância) \\
+\texttt{oom\_test} morto por & kernel & kernel \\
+Alocado pelo \texttt{oom\_test} & 3,7 GB & 5,9 GB \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{E2.} No Linux, o modo~0 aceitou cerca de 610~GiB virtuais até o processo ser morto pelo OOM killer
+(as tabelas de páginas sozinhas ocupavam 1,25~GB); no modo~2, o \texttt{malloc} falhou em ${\approx}\,1{,}66$~GiB
+e ninguém morreu. No Android, o modo padrão parou em 32\,711~MiB, quando o processo atingiu o limite de
+65\,530 áreas mapeadas (\texttt{max\_map\_count}), sem nenhuma morte. Ao ativar o modo~2, o sistema deixou de
+conseguir criar processos: até o \texttt{adb shell} falhava em \texttt{fork}, porque o
+\texttt{Committed\_AS} (78~GB) já excedia o \texttt{CommitLimit} (5~GB). O comportamento do Linux foi
+idêntico em x86\_64 (Ubuntu 24.04, kernel 6.8, 2~GB), o que indica que as diferenças observadas se devem à
+política do sistema, não à arquitetura.
+
+\section{Discussão}
+\textbf{O mecanismo é o mesmo.} O experimento com vítimas em adj~900 no Linux reproduziu, com o próprio
+kernel, a preferência do Android por matar o que está em cache. A ordem das mortes e o \texttt{oom\_score}
+lido em \texttt{/proc} confirmam a fórmula do kernel~\cite{linuxsrc}. Portanto, a diferença entre os
+sistemas não está em \emph{poder} priorizar processos, e sim em \emph{quem} define as prioridades e
+\emph{quando} age.
+
+\textbf{Quem decide.} No Linux de servidor, a decisão é do kernel, que só conhece consumo de memória. No
+Android, ela foi levada para o espaço de usuário porque o lmkd recebe do \emph{framework} o que o kernel
+não sabe: qual aplicativo o usuário está vendo. O código do lmkd mostra que ele só considera os processos
+registrados pelo \emph{framework} e percorre os níveis de adj do 1000 para baixo~\cite{lmkdsrc}. Isso
+explica os dois achados mais marcantes do E1: a ordem estrita por importância, e o fato de o
+\texttt{oom\_test}, um processo nativo invisível ao lmkd, ter sobrevivido enquanto quase 60 aplicativos
+eram mortos. O OOM killer do kernel continua sendo, no Android, a última linha de defesa.
+
+\textbf{Quando decidir.} O Linux espera a recuperação de páginas falhar~\cite{gorman}, porque num servidor
+matar um processo pode significar perder trabalho. No Android, encerrar aplicativos em cache faz parte do
+funcionamento normal: o sistema os mata regularmente, e os aplicativos devem interromper todo trabalho
+ao entrar em cache~\cite{adlifecycle}. Matar cedo, com 40\%
+da memória disponível, troca um custo pequeno e previsível pela garantia de que o aplicativo em uso não
+travará. A documentação do Android também observa que o lmkd libera muita memória com pouco esforço,
+enquanto a recuperação pelo \emph{kswapd} gasta mais CPU, o que num celular significa
+bateria~\cite{adkswapd}.
+
+\textbf{Swap e overcommit.} Gravar \emph{swap} com frequência em memória \emph{flash} causa
+desgaste~\cite{zram}; o zRAM troca CPU por espaço, sem escrita no armazenamento. Coerentemente,
+o Android desativa a leitura antecipada do \emph{swap} (\texttt{page-cluster}=0, uma página por
+vez~\cite{vmsysctl}), o que faz sentido quando ler do \emph{swap} é descomprimir RAM, e não buscar em disco.
+O E2 mostra que o \emph{overcommit} sempre aceito não é um descuido: com 200~GB prometidos em repouso, a
+contabilidade estrita do modo~2 impede o próprio sistema de criar processos. No Android, o limite prático
+de uma alocação passa a ser o número de mapeamentos, e não a memória.
+
+\section{Conclusão e limitações}
+Linux e Android compartilham o mecanismo de gerência de memória do kernel, mas o configuram com políticas
+opostas: o Linux de servidor adia a morte de processos até o último momento e decide por consumo; o Android
+mata cedo, em espaço de usuário, por importância para o usuário, apoiado em zRAM e em \emph{overcommit}
+irrestrito. Cada escolha é coerente com o contexto: preservar trabalho num servidor e preservar
+a fluidez do aplicativo em uso num celular. Os tutoriais também mostraram que a implementação evolui sob a
+mesma interface: o módulo do tutorial~4.2 percorre a lista de VMAs (\texttt{mm->mmap}) do kernel~4.13,
+substituída nas versões recentes pela \emph{maple tree}~\cite{maple}.
+
+As limitações são: o uso de emulador e VM, e não de um celular real; o \texttt{oom\_test}, que não é um
+aplicativo e cujas páginas quase vazias comprimem muito melhor no zRAM do que dados reais; kernels de
+versões diferentes (6.8 e 6.12); e apenas três repetições por experimento.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+
+\bibitem{silberschatz} SILBERSCHATZ, A.; GALVIN, P. B.; GAGNE, G. \emph{Operating System Concepts}. 10.\ ed.
+Hoboken: Wiley, 2018. Cap.~10 (Virtual Memory).
+
+\bibitem{tanenbaum} TANENBAUM, A. S.; BOS, H. \emph{Modern Operating Systems}. 4.\ ed. Boston: Pearson,
+2015. Seção~10.8 (Android).
+
+\bibitem{gorman} GORMAN, M. \emph{Understanding the Linux Virtual Memory Manager}. Upper Saddle River:
+Prentice Hall, 2004. Cap.~13 (Out Of Memory Management). Disponível em:
+\url{https://www.kernel.org/doc/gorman/html/understand/understand016.html}. Acesso em: 2 dez. 2026.
+
+\bibitem{overcommit} THE LINUX KERNEL. \emph{Overcommit Accounting}. Disponível em:
+\url{https://docs.kernel.org/mm/overcommit-accounting.html}. Acesso em: 2 dez. 2026.
+
+\bibitem{vmsysctl} THE LINUX KERNEL. \emph{Documentation for /proc/sys/vm/}. Disponível em:
+\url{https://docs.kernel.org/admin-guide/sysctl/vm.html}. Acesso em: 2 dez. 2026.
+
+\bibitem{psi} THE LINUX KERNEL. \emph{PSI -- Pressure Stall Information}. Disponível em:
+\url{https://docs.kernel.org/accounting/psi.html}. Acesso em: 2 dez. 2026.
+
+\bibitem{zram} THE LINUX KERNEL. \emph{zram: Compressed RAM-based block devices}. Disponível em:
+\url{https://docs.kernel.org/admin-guide/blockdev/zram.html}. Acesso em: 2 dez. 2026.
+
+\bibitem{maple} THE LINUX KERNEL. \emph{Maple Tree}. Disponível em:
+\url{https://docs.kernel.org/core-api/maple_tree.html}. Acesso em: 2 dez. 2026.
+
+\bibitem{linuxsrc} TORVALDS, L. et al. \emph{Linux kernel v6.8}: \texttt{mm/oom\_kill.c}
+(\texttt{oom\_badness}) e \texttt{fs/proc/base.c} (\texttt{proc\_oom\_score}). Disponível em:
+\url{https://github.com/torvalds/linux/tree/v6.8}. Acesso em: 2 dez. 2026.
+
+\bibitem{lmkd} ANDROID OPEN SOURCE PROJECT. \emph{Low memory killer daemon}. Disponível em:
+\url{https://source.android.com/docs/core/perf/lmkd}. Acesso em: 2 dez. 2026.
+
+\bibitem{lmkdsrc} ANDROID OPEN SOURCE PROJECT. \emph{lmkd}: \texttt{lmkd.cpp}, commit \texttt{767ae23}.
+Disponível em: \url{https://android.googlesource.com/platform/system/memory/lmkd}. Acesso em: 2 dez. 2026.
+
+\bibitem{adoverview} ANDROID DEVELOPERS. \emph{Overview of memory management}. Disponível em:
+\url{https://developer.android.com/topic/performance/memory-overview}. Acesso em: 2 dez. 2026.
+
+\bibitem{adlifecycle} ANDROID DEVELOPERS. \emph{Processes and app lifecycle}. Disponível em:
+\url{https://developer.android.com/guide/components/activities/process-lifecycle}. Acesso em: 2 dez. 2026.
+
+\bibitem{adkswapd} ANDROID DEVELOPERS. \emph{kswapd and lmkd interaction}. Disponível em:
+\url{https://developer.android.com/topic/performance/memory/guide/kswapd-lmkd-interaction}.
+Acesso em: 2 dez. 2026.
+
+\bibitem{adreclaim} ANDROID DEVELOPERS. \emph{Memory reclaim: eviction and swap}. Disponível em:
+\url{https://developer.android.com/topic/performance/memory/guide/reclaim}. Acesso em: 2 dez. 2026.
+
+\end{thebibliography}
+
+\end{document}
