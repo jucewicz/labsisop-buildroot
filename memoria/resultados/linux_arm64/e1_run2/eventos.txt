@@ -1,0 +1,6 @@
+inicio do oom_test: uptime 1454.63
+oom_test terminou: status 137 uptime 1454.76
+sobreviventes:
+47597 ./oom_test 300
+47598 ./oom_test 300
+47599 ./oom_test 300

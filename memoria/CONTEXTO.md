@@ -77,21 +77,19 @@ O ideal: Linux e Android **no mesmo Mac M5, ambos ARM64, ambos com 2 GB**.
 
 **Decisão sobre o x86_64:** a comparação do artigo é só **Linux ARM64 × Android ARM64** (tabelas e gráficos). O x86_64 aparece apenas como verificação de consistência: uma frase na Metodologia ("os experimentos do Linux também foram executados em x86_64...") e uma nos Resultados (se o comportamento for igual, isso indica que as diferenças vêm da política, não da arquitetura; se for diferente, vira uma frase de discussão). O Buildroot/QEMU (i386, kernel 4.13) aparece só como o ambiente dos tutoriais, sem entrar na comparação.
 
-### 6.1 Linux ARM64 (VM Ubuntu no VMware Fusion)
+### 6.1 Linux ARM64: FEITO (2026-12-01/02)
 
-1. VMware → VM desligada → **2048 MB de RAM, 2 CPUs**.
-2. Na VM: `uname -m` (esperado `aarch64`) e `free -m`.
-3. `sudo apt update && sudo apt install -y git gcc python3-matplotlib`, baixar a pasta `memoria/` (seção 4), compilar sem `-static`:
+Detalhes e números em `resultados/linux_arm64/E0_analise.md` e `resultados/linux_arm64/E1_E2_analise.md`.
 
-   ```sh
-   mkdir -p ~/exp && gcc -O2 -o ~/exp/oom_test src/oom_test.c && gcc -O2 -o ~/exp/overcommit_test src/overcommit_test.c && cp scripts/*.sh ~/exp/
-   ```
+**Ambiente (mudou em relação ao plano):** **VirtualBox 7.2**, não VMware (o VMware não está instalado no Mac). A VM `lab-memoria` é um clone da `lab-base`: Ubuntu 24.04.5 **Server** ARM64, kernel **6.8.0-142**, 2 GB, 2 vCPU, **swap desligado** (`swapoff -a`), `systemd-oomd` **não instalado** (imagem de servidor; por isso o passo 7, E1 com o oomd, não foi feito). Os programas foram compilados com `gcc -O2`, sem `-static`. Acesso pelo Mac: `ssh -p 2222 -i ~/.ssh/lab_memoria jucewicz@127.0.0.1` (sudo sem senha só nessa VM).
 
-4. **Desligar o swap** (o Ubuntu Desktop cria um swapfile): `sudo swapoff -a` (vale até reiniciar).
-5. **E0:** `sudo sh config.sh > e0.txt` e `systemctl is-active systemd-oomd`.
-6. **E1 e E2 com o `systemd-oomd` parado** (comparável ao x86_64): `sudo systemctl stop systemd-oomd`, depois 3× `sudo sh e1.sh e1_runN 300 3`, 3× `sudo sh e1.sh e1adj_runN 300 3 900`, 3× `./overcommit_test` e o modo 2 (`echo 2 | sudo tee /proc/sys/vm/overcommit_memory`, rodar, depois voltar para 0).
-7. **E1 com o `systemd-oomd` ativo** (como o Ubuntu vem de fábrica): `sudo systemctl start systemd-oomd`, repetir o E1 e guardar também `journalctl -u systemd-oomd`. Pergunta: ele mata antes do kernel? Quem? Isso mostra que o Linux de desktop também adotou um killer em espaço de usuário baseado em PSI, mas por **cgroup**, e não pela importância do app.
-8. Gráficos: `python3 grafico.py <pasta> "título"`.
+**Cuidado metodológico:** na 1ª rodada, o `unattended-upgrades` estava instalando ~100 pacotes em segundo plano e elevou o `Committed_AS` em repouso de 241 MB para ~850–1.070 MB (o E2 em modo 2 falhava em ~140 MiB). Esses dados estão em `contaminado_unattended_upgrades/`, e tudo foi **refeito** depois de parar `apt-daily*.timer`, `packagekit` e `fwupd`. O apt instalou o kernel 6.8.0-151, mas a VM segue no 142: **não reiniciar** (volta o swap e muda o kernel).
+
+**Resultados (3/3 em todos; iguais ao x86_64, então vale a frase "comportamento idêntico"):**
+- E0: igual ao x86_64 (overcommit 0, ratio 50, `CommitLimit` 1.000.256 kB = 50 % da RAM). Diferenças só de configuração, sem efeito no comportamento: `min_free_kbytes` 22.528 (1 zona de memória) contra 45.056 (2 zonas), conferido em `mm/khugepaged.c`; ordem máxima do buddy 13 (Ubuntu) contra 10.
+- E1, adj 0: morre só o `oom_test` (839–855 MiB), as vítimas sobrevivem. E1, adj 900: as 3 vítimas morrem primeiro, depois o `oom_test` (1.734–1.753 MiB). O `oom_score` medido (769 e 1369) confere com `fs/proc/base.c:565`.
+- E2, modo 0: 288–292 GiB virtuais, depois morto pelo OOM (~590 MB de tabelas de páginas). Modo 2: `malloc` falha em 699–703 MiB e ninguém morre.
+- O evento inteiro dura ~0,2 s (o x86_64 no QEMU sem KVM levava ~30 s). Por isso o monitor de 1 s quase não pega nada. O script novo `scripts/grafico_alocacao.py` desenha a partir do log em ms do `oom_test`. O "travamento de ~10 s antes do OOM" visto no x86_64 é efeito da emulação: **não entra no artigo**.
 
 ### 6.2 Android ARM64 (emulador do Android Studio)
 
@@ -164,4 +162,4 @@ Livros:
 
 ## 9. Próximo passo imediato
 
-Começar pela seção **6.1** (Linux ARM64 na VM Ubuntu), passos 1 a 5, e analisar o E0 junto com o aluno.
+O Linux ARM64 está feito (6.1). Próximo: **6.2 Android ARM64**. O Android Studio **ainda não está instalado** no Mac: o aluno precisa instalar o Android Studio com o NDK e criar o emulador ARM64 "Google APIs" com 2 GB. Depois disso, a sessão controla o emulador pelo `adb` e testa o `e1_android.sh`.

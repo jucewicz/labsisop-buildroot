@@ -1,0 +1,4 @@
+pid oom_score oom_score_adj rss_kB comando
+48055 1369 900 308716 ./oom_test 300 
+48056 1369 900 308732 ./oom_test 300 
+48057 1369 900 308716 ./oom_test 300 

@@ -1,0 +1,13 @@
+overcommit_memory=2
+CommitLimit:     1000256 kB
+Committed_AS:     845656 kB
+execucao 1 overcommit_test: malloc falhou apos 140 MiB (Cannot allocate memory) status=0
+execucao 1 oom_test: malloc falhou apos 139 MiB
+  mortes no dmesg: 0
+execucao 2 overcommit_test: malloc falhou apos 139 MiB (Cannot allocate memory) status=0
+execucao 2 oom_test: malloc falhou apos 139 MiB
+  mortes no dmesg: 0
+execucao 3 overcommit_test: malloc falhou apos 139 MiB (Cannot allocate memory) status=0
+execucao 3 oom_test: malloc falhou apos 139 MiB
+  mortes no dmesg: 0
+restaurado overcommit_memory=0

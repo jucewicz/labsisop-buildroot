@@ -1,0 +1,9 @@
+execucao 1: status=137 ultima_linha=247 GiB
+[  802.591459] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/user.slice/user-1000.slice/session-17.scope,task=overcommit_test,pid=38056,uid=1000
+[  802.591465] Out of memory: Killed process 38056 (overcommit_test) total-vm:259756104kB, anon-rss:1013632kB, file-rss:1280kB, shmem-rss:0kB, UID:1000 pgtables:508372kB oom_score_adj:0
+execucao 2: status=137 ultima_linha=251 GiB
+[  802.915571] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/user.slice/user-1000.slice/session-17.scope,task=overcommit_test,pid=38063,uid=1000
+[  802.915578] Out of memory: Killed process 38063 (overcommit_test) total-vm:264106120kB, anon-rss:1030656kB, file-rss:1280kB, shmem-rss:0kB, UID:1000 pgtables:516880kB oom_score_adj:0
+execucao 3: status=137 ultima_linha=260 GiB
+[  803.226268] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/user.slice/user-1000.slice/session-17.scope,task=overcommit_test,pid=38072,uid=1000
+[  803.226275] Out of memory: Killed process 38072 (overcommit_test) total-vm:273203476kB, anon-rss:1066112kB, file-rss:1280kB, shmem-rss:0kB, UID:1000 pgtables:534680kB oom_score_adj:0
