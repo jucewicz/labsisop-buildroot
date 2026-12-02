@@ -101,3 +101,20 @@ observadas se devem à política do sistema, não à arquitetura." (resultados e
 - O `oom_test` não é um app: ele mede o pior caso (um processo nativo invisível para o lmkd).
 - As páginas do `oom_test` comprimem demais no zRAM.
 - Só 3 repetições; Linux 6.8 × Android 6.12 (kernels diferentes).
+
+## E1 com zRAM no Linux (controle do ponto 3.3) — 2026-12-02
+
+Linux com um zRAM igual ao do Android (3.006.868 kB, lz4, prioridade 100); o resto da configuração ficou no padrão
+(`watermark_scale_factor` 10, `page-cluster` 3, swappiness 60). Pasta: `linux_arm64_4g_zram/`. O zRAM foi removido ao final.
+
+| | RAM disp. + zRAM livre antes | alocado pelo `oom_test` na 1ª morte | sobrava |
+|---|---|---|---|
+| Linux+zRAM run1/2/3 | ~5.650 MiB | 5.625–5.641 MiB | **5–28 MiB (~0%)** |
+| Android run1/2/3 | ~4.390 MiB | 1.086–1.137 MiB | **~3.270 MiB (~74%)** |
+
+- adj 0 (3/3): morre só o `oom_test` (~5,6 GB alocados), e as vítimas sobrevivem.
+- adj 900 (3/3): as 3 vítimas e depois o `oom_test` (~6,5 GB). As vítimas morreram com `anon-rss` de 128 kB porque as
+  páginas delas já estavam no zRAM; o kernel conta o swap na "badness" (`oom_badness`: RSS + swap + tabelas).
+- **Conclusão:** com o mesmo zRAM, o Linux continua matando só no esgotamento (RAM **e** zRAM) e pelo critério do kernel.
+  A antecipação do Android vem do **lmkd**, e não do zRAM.
+- Nota: no cálculo do Linux, os tempos do dmesg foram alinhados pela morte do `oom_test` (como na figura).

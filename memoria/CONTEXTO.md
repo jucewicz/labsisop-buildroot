@@ -180,9 +180,14 @@ Resumo: **`tutoriais/RESUMO_TUTORIAIS.md`**; logs em `tutoriais/resultados/`; fo
   o módulo `mem_exp` compila sem mudança no 4.13 e confirma as 21 VMAs do `maps`; ASLR ativo no Buildroot e nos hosts.
 - No artigo: 1 frase na Metodologia; opcional, 1 frase sobre o módulo não compilar no 6.x (lista de VMAs → maple tree no 6.1; **conferir a referência**).
 
+### 6.4 E1 com zRAM no Linux (controle): FEITO (2026-12-02)
+Linux com zRAM igual ao do Android (3 GB, lz4), em `resultados/linux_arm64_4g_zram/`. O kernel continua matando só com a RAM **e** o zRAM esgotados
+(restavam 5–28 MiB), e na mesma ordem. No Android, na 1ª morte restavam ~74% da RAM+zRAM. → A antecipação vem do lmkd, não do zRAM.
+O zRAM foi removido da VM no fim. O artigo foi atualizado (Tabela 3 com coluna Linux+zRAM).
+
 ## 9. Próximo passo imediato
 
-**Artigo: 1ª versão pronta** em `artigo/` (`artigo.tex`, `artigo.pdf`, `artigo_overleaf.zip` para Overleaf → Upload Project).
+**Artigo: versão revisada pronta** (correções de rigor 3.1–3.6 + E1 com zRAM; autores: Calvin Silva, João Medeiros e Pedro Jucewicz) em `artigo/` (`artigo.tex`, `artigo.pdf`, `artigo_overleaf.zip` para Overleaf → Upload Project).
 Tem 3 páginas no total (com figura, tabelas e referências), em duas colunas, compilado com pdflatex. As citações das fontes online foram conferidas.
-Pendências do aluno: (1) nome completo e integrantes em `\author`; (2) conferir capítulo/seção dos livros Silberschatz (cap. 10) e Tanenbaum (seç. 10.8), ou tirar as citações;
+Pendências do aluno: (1) [feito] autores; (2) conferir capítulo/seção dos livros Silberschatz (cap. 10) e Tanenbaum (seç. 10.8), ou tirar as citações;
 (3) revisar a Discussão. Depois: gerar o PDF final e entregar no Moodle; remover `/etc/sudoers.d/90-lab-memoria` da VM `lab-memoria` (ou apagar a VM).

@@ -1,0 +1,4 @@
+pid oom_score oom_score_adj rss_kB comando
+9749 1296 900 308728 ./oom_test 300 
+9750 1296 900 308728 ./oom_test 300 
+9751 1296 900 308732 ./oom_test 300 

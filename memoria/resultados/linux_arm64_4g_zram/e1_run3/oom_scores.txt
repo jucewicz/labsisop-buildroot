@@ -1,0 +1,4 @@
+pid oom_score oom_score_adj rss_kB comando
+9248 696 0 308732 ./oom_test 300 
+9249 696 0 308728 ./oom_test 300 
+9250 696 0 308724 ./oom_test 300 

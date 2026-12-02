@@ -18,9 +18,9 @@
 \renewcommand{\arraystretch}{1.1}
 
 \title{\textbf{Quem morre quando a memória acaba?\\Políticas de falta de memória no Linux e no Android}}
-\author{Pedro Jucewicz% TODO: nome completo e demais integrantes do grupo
+\author{Calvin Silva, João Medeiros e Pedro Jucewicz
 \\ \small Laboratório de Sistemas Operacionais -- PUCRS}
-\date{Dezembro de 2026}
+\date{2 de Dezembro de 2026}
 
 \begin{document}
 \maketitle
@@ -29,9 +29,10 @@
 O Android usa o kernel Linux, mas reage à falta de memória de forma muito diferente de uma distribuição Linux
 de servidor. Este trabalho investiga \emph{quem decide qual processo morre, quando e por quê} nos dois sistemas,
 executando os mesmos programas de estresse em uma VM Ubuntu 24.04 e em um emulador Android~17, ambos ARM64
-com 4~GB de RAM. No Linux, o OOM killer do kernel só agiu com a memória disponível esgotada e matou 1 a 4 processos;
-no Android, o \emph{lmkd}, em espaço de usuário, começou a matar com cerca de 40\% da memória ainda disponível,
-em ordem estrita de importância para o usuário, encerrando 57--63 aplicativos. Os resultados mostram o mesmo
+com 4~GB de RAM. No Linux, o OOM killer do kernel só agiu com a memória disponível esgotada (mesmo com zRAM habilitado) e matou 1 a 4 processos;
+no Android, o \emph{lmkd}, em espaço de usuário, começou a matar quando ainda restavam cerca de 40\% da memória
+disponível no início do teste, em ordem estrita de importância para o usuário, encerrando 57--63 processos
+de aplicativos. Os resultados mostram o mesmo
 mecanismo do kernel configurado com políticas distintas, coerentes com os objetivos de cada sistema.
 \end{abstract}
 
@@ -51,8 +52,8 @@ pelos objetivos de cada sistema.
 \section{Fundamentação}
 \textbf{Linux.} O kernel promete memória virtual além da física (\emph{overcommit}). No modo padrão
 (\texttt{overcommit\_memory}=0), uma heurística recusa só pedidos obviamente exagerados; no modo 1, aceita
-tudo; no modo 2, o total prometido (\texttt{Committed\_AS}) não pode passar de \texttt{CommitLimit} =
-\emph{swap} + 50\% da RAM, e o erro aparece na alocação em vez de matar o processo~\cite{overcommit}.
+tudo; no modo 2, o total prometido (\texttt{Committed\_AS}) não pode passar de \texttt{CommitLimit} $\approx$
+\emph{swap} + RAM $\times$ \texttt{overcommit\_ratio}/100 (padrão: 50\%), e o erro aparece na alocação em vez de matar o processo~\cite{overcommit}.
 As páginas só ocupam RAM quando são tocadas pela primeira vez. Quando a RAM acaba, o kernel tenta recuperar
 páginas, e só se essa recuperação falhar chama o OOM killer~\cite{gorman}. Este escolhe a vítima pela
 ``badness'', proporcional à memória do processo (RSS, \emph{swap} e tabelas de páginas) somada ao ajuste
@@ -101,6 +102,8 @@ Foram realizados três experimentos. \textbf{E0} registra a configuração de me
 aloca blocos de 1~MiB e escreve um byte por página (\texttt{oom\_test}), sempre com \texttt{oom\_score\_adj}
 0. No Linux, rodam antes três ``vítimas'' de 300~MiB, primeiro com adj~0 e depois com adj~900 (o valor de
 um aplicativo em cache no Android). No Android, oito aplicativos são abertos e deixados em segundo plano.
+Para isolar o efeito do zRAM, o E1 do Linux foi repetido com um zRAM igual ao do Android (3~GB, lz4),
+mantendo o restante da configuração.
 Um monitor registra \texttt{/proc/meminfo} e PSI a cada segundo; as mortes vêm do \texttt{dmesg} (kernel)
 e do \texttt{logcat} (lmkd). \textbf{E2} aloca blocos de 1~MiB sem escrever neles (primeiro programa do
 tutorial 4.1), no modo de \emph{overcommit} padrão e no modo~2. O código, os dados e os
@@ -134,8 +137,11 @@ Matador em esp. de usuário & nenhum & lmkd \\
 \textbf{E1.} A Figura~\ref{fig:e1} e a Tabela~\ref{tab:e1} resumem as três repetições, que tiveram o mesmo
 padrão. No Linux, com as vítimas em adj~0 morreu apenas o \texttt{oom\_test} (o maior processo); com adj~900,
 morreram as três vítimas e depois o \texttt{oom\_test}. A primeira morte ocorreu quando o \texttt{oom\_test}
-já havia consumido toda a memória disponível. No Android, a primeira morte veio com 717--785~MiB
-(${\approx}\,40\%$) ainda disponíveis. O lmkd matou na ordem dos níveis de adj, do cache (985--900) até o
+já havia consumido toda a memória disponível. Com o zRAM ligado, o padrão se manteve: as mesmas
+vítimas, na mesma ordem, e a primeira morte só quando a RAM \emph{e} o zRAM se esgotaram (restavam
+5--28~MiB); o \texttt{oom\_test} chegou a 6,5~GB. No Android, a primeira morte veio com 717--785~MiB
+ainda disponíveis: ${\approx}\,40\%$ dos ${\approx}\,1.860$~MiB disponíveis no início do teste
+(${\approx}\,19\%$ da RAM); somando o zRAM livre, restavam ${\approx}\,74\%$ da memória utilizável. O lmkd matou 57--63 processos, na ordem dos níveis de adj, do cache (985--900) até o
 primeiro plano (0), incluindo a tela inicial. O zRAM encheu (2,9~GB). O lmkd \emph{nunca} matou o
 \texttt{oom\_test}: quem o encerrou foi o OOM killer do kernel. Os motivos registrados pelo lmkd foram
 marcas d'água violadas e \emph{swap} baixo.
@@ -152,20 +158,22 @@ preta é a morte do \texttt{oom\_test} pelo kernel.}
 
 \begin{table}[t]
 \centering\small
-\caption{E1: falta de memória (3 repetições).}
+\caption{E1: falta de memória (3 repetições; no Linux, vítimas em adj 900; ``RAM+zRAM livres'' na 1ª morte).}
 \label{tab:e1}
-\begin{tabularx}{\columnwidth}{@{}lXX@{}}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
 \toprule
- & \textbf{Linux} (adj 900) & \textbf{Android} \\
+ & \textbf{Linux} & \textbf{Linux+zRAM} & \textbf{Android} \\
 \midrule
-Quem mata & kernel & lmkd, depois kernel \\
-Disponível na 1ª morte & ${\approx}\,0$ & 717--785 MiB \\
-Processos mortos & 4 & 57--63 \\
-Critério & tamanho + adj & adj (importância) \\
-\texttt{oom\_test} morto por & kernel & kernel \\
-Alocado pelo \texttt{oom\_test} & 3,7 GB & 5,9 GB \\
+Quem mata & kernel & kernel & lmkd + kernel \\
+RAM disp.\ na 1ª morte & ${\approx}\,0$ & ${\approx}\,0$ & 717--785 MiB \\
+RAM+zRAM livres & -- & 5--28 MiB & ${\approx}\,3{,}2$ GiB \\
+Processos mortos & 4 & 4 & 57--63 \\
+Critério & tam.\ + adj & tam.\ + adj & adj \\
+Quem mata o \texttt{oom\_test} & kernel & kernel & kernel \\
+\texttt{oom\_test} alocou & 3,7 GB & 6,5 GB & 5,9 GB \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
 \end{table}
 
 \textbf{E2.} No Linux, o modo~0 aceitou cerca de 610~GiB virtuais até o processo ser morto pelo OOM killer
@@ -184,20 +192,22 @@ lido em \texttt{/proc} confirmam a fórmula do kernel~\cite{linuxsrc}. Portanto,
 sistemas não está em \emph{poder} priorizar processos, e sim em \emph{quem} define as prioridades e
 \emph{quando} age.
 
-\textbf{Quem decide.} No Linux de servidor, a decisão é do kernel, que só conhece consumo de memória. No
+\textbf{Quem decide.} No Linux de servidor, a decisão é do kernel, que considera o consumo de memória e o
+\texttt{oom\_score\_adj}, mas não sabe a importância de cada processo para o usuário. No
 Android, ela foi levada para o espaço de usuário porque o lmkd recebe do \emph{framework} o que o kernel
 não sabe: qual aplicativo o usuário está vendo. O código do lmkd mostra que ele só considera os processos
 registrados pelo \emph{framework} e percorre os níveis de adj do 1000 para baixo~\cite{lmkdsrc}. Isso
 explica os dois achados mais marcantes do E1: a ordem estrita por importância, e o fato de o
-\texttt{oom\_test}, um processo nativo invisível ao lmkd, ter sobrevivido enquanto quase 60 aplicativos
-eram mortos. O OOM killer do kernel continua sendo, no Android, a última linha de defesa.
+\texttt{oom\_test}, um processo nativo invisível ao lmkd, ter sobrevivido enquanto quase 60 processos de
+aplicativos eram mortos. O OOM killer do kernel continua sendo, no Android, a última linha de defesa.
 
 \textbf{Quando decidir.} O Linux espera a recuperação de páginas falhar~\cite{gorman}, porque num servidor
 matar um processo pode significar perder trabalho. No Android, encerrar aplicativos em cache faz parte do
 funcionamento normal: o sistema os mata regularmente, e os aplicativos devem interromper todo trabalho
-ao entrar em cache~\cite{adlifecycle}. Matar cedo, com 40\%
-da memória disponível, troca um custo pequeno e previsível pela garantia de que o aplicativo em uso não
-travará. A documentação do Android também observa que o lmkd libera muita memória com pouco esforço,
+ao entrar em cache~\cite{adlifecycle}. O E1 com zRAM no Linux mostra que essa antecipação vem do lmkd, e não do zRAM: com o mesmo
+zRAM, o kernel continuou esperando o esgotamento. Matar cedo, ainda com cerca de 40\%
+da memória inicialmente disponível, troca um custo pequeno e previsível pela redução do risco de o
+aplicativo em uso travar. A documentação do Android também observa que o lmkd libera muita memória com pouco esforço,
 enquanto a recuperação pelo \emph{kswapd} gasta mais CPU, o que num celular significa
 bateria~\cite{adkswapd}.
 
@@ -220,7 +230,9 @@ substituída nas versões recentes pela \emph{maple tree}~\cite{maple}.
 
 As limitações são: o uso de emulador e VM, e não de um celular real; o \texttt{oom\_test}, que não é um
 aplicativo e cujas páginas quase vazias comprimem muito melhor no zRAM do que dados reais; kernels de
-versões diferentes (6.8 e 6.12); e apenas três repetições por experimento.
+versões diferentes (6.8 e 6.12); e apenas três repetições por experimento. Além disso, a comparação é
+entre as configurações completas de cada sistema: o zRAM e a arquitetura foram isolados, mas outras
+diferenças (marcas d'água, versão do kernel) não.
 
 \small
 \begin{thebibliography}{99}
