@@ -1,0 +1,2 @@
+inicio do oom_test: uptime 120.73
+oom_test terminou: uptime 125.35

@@ -1,0 +1,7 @@
+1
+65530
+CommitLimit:     5011448 kB
+Committed_AS:   193990256 kB
+execucao 1: status=134 max_maps_visto=65536 
+execucao 2: status=134 max_maps_visto=0 
+execucao 3: status=134 max_maps_visto=65536 

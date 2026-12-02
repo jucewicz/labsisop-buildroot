@@ -1,0 +1,143 @@
+oom_score_adj pid rss_kB nome
+985 1800 103596 com.android.keychain                                        
+985 1495 100964 com.android.carrierdefaultapp                               
+985 1378 109800 com.google.android.cellbroadcastreceiver                    
+975 2413 103964 com.android.localtransport                                  
+975 2294 136784 com.google.android.as:captions                              
+975 2181 104720 com.android.imsserviceentitlement                           
+975 1973 110840 android.process.media                                       
+970 1159 147900 com.android.settings                                        
+965 2709 103912 com.android.dynsystem                                       
+965 2660 104108 com.android.devicediagnostics                               
+965 2553 104824 com.android.traceur                                         
+965 1895 193712 com.google.android.googlequicksearchbox:googleapp           
+960 3225 164940 com.android.chrome                                          
+955 2796 113352 com.google.android.apps.pulse                               
+955 2780 103716 com.android.shell                                           
+955 2729 105336 com.android.managedprovisioning                             
+955 2725 105648 com.android.dynsystem:dynsystem                             
+950 2429 151240 com.google.android.deskclock                                
+945 3028 105668 com.google.android.healthconnect.controller                 
+945 3000 102792 com.google.android.federatedcompute                         
+945 2499 124824 com.google.android.tts                                      
+945 1704 100420 com.android.printspooler                                    
+940 2950 200692 com.google.android.contacts                                 
+935 3110 109252 com.google.android.projection.gearhead:car                  
+935 3077 102720 com.google.android.packageinstaller                         
+935 3058 102900 com.google.android.ondevicepersonalization.services         
+935 2926 111732 com.google.android.configupdater                            
+930 1351 147444 com.google.android.permissioncontroller                     
+925 3168 103884 com.android.externalstorage                                 
+925 3143 101164 com.google.android.photopicker                              
+925 3095 114880 com.google.android.partnersetup                             
+925 2037 126776 com.google.android.apps.wallpaper                           
+920 1424 224516 com.google.android.dialer                                   
+915 3193 119948 com.google.android.settings.intelligence                    
+915 2487 115056 com.google.android.apps.restore                             
+915 2170 149112 com.google.android.apps.photos                              
+915 1579 142992 com.google.android.apps.wellbeing                           
+910 2612 151864 com.android.camera2                                         
+905 3600 106460 com.google.android.adservices.api                           
+905 3119 114492 com.google.android.rkpdapp                                  
+905 2756 113336 com.android.providers.calendar                              
+905 2310 194596 com.google.android.googlequicksearchbox:search              
+900 2827 191508 com.google.android.calendar                                 
+701 3954 231948 com.google.android.webview:sandboxed_process0:org.chromium.c
+700 3889 358820 com.google.android.gms.ui                                   
+700 2840 206916 com.google.android.gms.unstable                             
+700 2234 332260 com.google.android.apps.messaging                           
+700 1567 256760 com.google.android.gms                                      
+700 1460 125984 android.process.acore                                       
+201 1686 182892 com.google.android.apps.messaging:rcs                       
+201 1536 237984 com.google.android.inputmethod.latin                        
+100 2133 127980 com.google.android.as.oss                                   
+100 1661 229128 com.google.android.as                                       
+100 1641 195216 com.google.android.googlequicksearchbox:interactor          
+100 1240 256976 com.google.android.gms.persistent                           
+100 1094 110192 com.google.android.ext.services                             
+0 1085 226372 com.google.android.apps.nexuslauncher                       
+-700 1630 144068 com.google.android.providers.media.module                   
+-700 1056 145232 com.google.android.bluetooth                                
+-800 948 309248 com.android.systemui                                        
+-800 1739 105308 com.android.emulator.multidisplay                           
+-800 1078 156224 com.android.phone                                           
+-800 1074 103028 com.android.se                                              
+-800 1039 130740 com.android.networkstack.process                            
+-900 688 499764 system_server                                               
+-950 4101 5452 sort -rn 
+-950 4100 1876 sh /data/local/tmp/mem/procs.sh 
+-950 4098 3796 sh /data/local/tmp/mem/procs.sh 
+-1000 932 12320 /vendor/bin/hw/wpa_supplicant -Dnl80211 -iwlan0 -c/vendor/et
+-1000 930 3480 /apex/com.android.hardware.threadnetwork/bin/ot-rcp 1 
+-1000 923 8464 /apex/com.android.tethering/bin/ot-daemon -I thread-wpan --a
+-1000 893 6476 /vendor/bin/hw/android.hardware.biometrics.fingerprint-servi
+-1000 85 9020 /system/bin/ueventd 
+-1000 84 8488 /system/bin/init subcontext u:r:vendor_init:s0 16 
+-1000 529 7476 /system/bin/gatekeeperd /data/misc/gatekeeper 
+-1000 527 46936 media.swcodec oid.media.swcodec/bin/mediaswcodec 
+-1000 526 7204 /system/bin/storaged 
+-1000 525 34632 /system/bin/mediaserver 
+-1000 519 10320 media.metrics diametrics 
+-1000 518 33272 media.extractor aextractor 
+-1000 517 9052 /system/bin/installd 
+-1000 516 6628 /system/bin/incidentd 
+-1000 514 31612 /system/bin/cameraserver 
+-1000 513 4612 /vendor/bin/bt_vhci_forwarder -virtio_console_dev=/dev/bluet
+-1000 512 5160 /system/bin/logcat -f /dev/hvc1 *:V 
+-1000 511 5020 /system/bin/traced 
+-1000 510 4656 /system/bin/traced_probes 
+-1000 508 9984 /system/bin/drmserver 
+-1000 478 5896 /vendor/bin/hw/android.hardware.uwb-service /dev/hvc2 
+-1000 477 12568 /vendor/bin/hw/android.hardware.camera.provider.ranchu 
+-1000 476 13928 /vendor/bin/hw/android.hardware.graphics.allocator-service.r
+-1000 472 45352 /system/bin/surfaceflinger 
+-1000 470 9896 /system/bin/gpuservice 
+-1000 469 9012 /system/bin/credstore /data/misc/credstore 
+-1000 468 30388 /system/bin/audioserver 
+-1000 467 12492 /apex/com.google.android.widevine/bin/hw/android.hardware.dr
+-1000 463 6640 /apex/com.android.hardware.vibrator/bin/hw/android.hardware.
+-1000 459 5240 /apex/com.android.hardware.threadnetwork/bin/hw/android.hard
+-1000 456 5320 /apex/com.android.hardware.thermal/bin/hw/android.hardware.t
+-1000 455 5172 /apex/com.android.hardware.rebootescrow/bin/hw/android.hardw
+-1000 454 6076 /apex/com.android.hardware.power/bin/hw/android.hardware.pow
+-1000 453 6660 /apex/com.android.hardware.power/bin/hw/android.hardware.pow
+-1000 444 6392 /apex/com.android.hardware.contexthub/bin/hw/android.hardwar
+-1000 436 5096 /apex/com.android.hardware.cas/bin/hw/android.hardware.cas-s
+-1000 435 5172 /apex/com.android.hardware.authsecret/bin/hw/android.hardwar
+-1000 434 6452 /vendor/bin/hw/android.hardware.lights-service.example 
+-1000 433 7784 /vendor/bin/hw/android.hardware.identity-service.example 
+-1000 431 17648 /vendor/bin/hw/android.hardware.graphics.composer3-service.r
+-1000 430 7304 /vendor/bin/hw/android.hardware.bluetooth-service.default 
+-1000 428 7792 /vendor/bin/hw/android.hardware.wifi-service 
+-1000 427 7196 /vendor/bin/hw/android.hardware.usb-service.example 
+-1000 426 8108 /vendor/bin/hw/android.hardware.sensors-service.multihal 
+-1000 425 9468 /vendor/bin/hw/android.hardware.radio-service.ranchu 
+-1000 424 34812 /vendor/bin/hw/android.hardware.media.c2-service-goldfish 
+-1000 421 7560 /vendor/bin/hw/android.hardware.health-service.example 
+-1000 420 39056 /vendor/bin/hw/android.hardware.camera.provider@2.7-service-
+-1000 416 16912 /vendor/bin/hw/android.hardware.audio.service 
+-1000 415 4896 /system/system_ext/bin/hw/android.hidl.allocator@1.0-service
+-1000 413 4312 /system/bin/ip6tables-restore --noflush -w -v 
+-1000 412 4268 /system/bin/iptables-restore --noflush -w -v 
+-1000 410 189412 zygote64                                                    
+-1000 409 8148 /apex/com.android.os.statsd/bin/statsd 
+-1000 408 14140 /system/bin/netd 
+-1000 3407 12752 /apex/com.android.adbd/bin/adbd --root_seclabel=u:r:su:s0 --
+-1000 322 3644 /system/bin/tombstoned 
+-1000 294 8516 /apex/com.android.hardware.gatekeeper/bin/hw/android.hardwar
+-1000 293 9776 /vendor/bin/hw/android.hardware.security.keymint-service 
+-1000 292 17228 /system/bin/keystore2 /data/misc/keystore 
+-1000 291 5732 /system/bin/hw/android.system.suspend-service 
+-1000 276 10560 /system/bin/vold --blkid_context=u:r:blkid:s0 --blkid_untrus
+-1000 268 4524 /vendor/bin/qemu-props 
+-1000 267 3916 /system/bin/sh 
+-1000 266 7544 /system/system_ext/bin/hwservicemanager 
+-1000 265 7584 /system/bin/servicemanager 
+-1000 264 4828 /system/bin/lmkd 
+-1000 263 8456 /system/bin/logd 
+-1000 260 7984 /system/bin/prng_seeder 
+-1000 1577 8032 /system/bin/pmgd 
+-1000 1539 4276 /system/bin/mdnsd 
+-1000 1023 91044 webview_zygote                                              
+-1000 1000 6812 /vendor/bin/hw/android.hardware.gnss-service.ranchu 
+-1000 1 14500 /system/bin/init second_stage 

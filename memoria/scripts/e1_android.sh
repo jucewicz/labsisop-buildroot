@@ -49,9 +49,9 @@ sleep 3
 
 # O shell do adb pode ter um oom_score_adj especial; o oom_test roda com
 # adj 0, como um processo comum do Linux, para a comparacao ser justa.
-echo "inicio do oom_test: uptime $(adb shell cut -d' ' -f1 /proc/uptime)" > "$OUT/eventos.txt"
+echo "inicio do oom_test: uptime $(adb shell "cut -d' ' -f1 /proc/uptime" | tr -d '\r')" > "$OUT/eventos.txt"
 adb shell "cd $DIR && echo 0 > /proc/self/oom_score_adj && exec ./oom_test" > "$OUT/oom_test.log" 2>&1
-echo "oom_test terminou: uptime $(adb shell cut -d' ' -f1 /proc/uptime)" >> "$OUT/eventos.txt"
+echo "oom_test terminou: uptime $(adb shell "cut -d' ' -f1 /proc/uptime" | tr -d '\r')" >> "$OUT/eventos.txt"
 sleep 5
 
 adb shell "pkill -f monitor.sh"

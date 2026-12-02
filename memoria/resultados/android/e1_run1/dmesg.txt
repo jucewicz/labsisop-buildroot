@@ -1,0 +1,201 @@
+[  121.518276] binder: undelivered transaction 135373, process died.
+[  121.518295] binder: undelivered transaction 136867, process died.
+[  121.518296] binder: undelivered transaction 138381, process died.
+[  121.518297] binder: undelivered transaction 141621, process died.
+[  121.518297] binder: undelivered transaction 141960, process died.
+[  121.518297] binder: undelivered transaction 143661, process died.
+[  121.518298] binder: undelivered transaction 147291, process died.
+[  121.518298] binder: undelivered transaction 147361, process died.
+[  121.518364] binder: undelivered transaction 132005, process died.
+[  121.542024] binder: undelivered transaction 101552, process died.
+[  121.854612] binder: 690:786 ioctl c00c620f 78c51f772c returned -22
+[  121.854676] binder: 690:786 ioctl c00c620f 78c51f772c returned -22
+[  121.938151] binder: 1442:1452 ioctl c0306201 7a065d5bf0 returned -14
+[  121.940851] binder: 1442:3633 ioctl c0306201 7a3a8a7bf0 returned -14
+[  121.943012] binder: 1442:1451 ioctl c0306201 7a066d9bf0 returned -14
+[  122.306061] binder: 3866:3873 ioctl c0306201 7a0cce6bf0 returned -14
+[  122.306084] binder: 3866:3874 ioctl c0306201 7a0cbe2bf0 returned -14
+[  122.306714] binder: 3866:3875 ioctl c0306201 7a0cadebf0 returned -14
+[  122.828160] type=1400 audit(1796215607.260:19): avc:  denied  { read } for  comm="binder:690_8" name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=399 scontext=u:r:system_server:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+[  124.387053] binder_alloc: 1076: binder_alloc_buf, no vma
+[  124.396436] binder_alloc: 1076: binder_alloc_buf, no vma
+[  124.678104] binder: 1671:1689 ioctl c0306201 7a067f7bf0 returned -14
+[  124.678116] binder: 1671:2505 ioctl c0306201 798c5f7bf0 returned -14
+[  124.682473] binder: 1671:1992 ioctl c0306201 79963d7bf0 returned -14
+[  124.687922] binder: 1671:2715 ioctl c0306201 798b3f7bf0 returned -14
+[  124.687939] binder: 1671:1690 ioctl c0306201 7a066f3bf0 returned -14
+[  124.691699] binder: 1671:4958 ioctl c0306201 79b3b01bf0 returned -14
+[  124.729710] binder: 1092:1120 ioctl c0306201 7a066f3bf0 returned -14
+[  124.729718] binder: 1092:1130 ioctl c0306201 7a065efbf0 returned -14
+[  124.729805] binder: 1092:1119 ioctl c0306201 7a067f7bf0 returned -14
+[  124.730212] binder: 1092:1182 ioctl c0306201 7a3c6cabf0 returned -14
+[  125.096843] android.hardwar invoked oom-killer: gfp_mask=0x2140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=-1000
+[  125.096855] CPU: 0 UID: 1000 PID: 459 Comm: android.hardwar Tainted: G           O       6.12.81-android16-6-g4f69fc7b210c-ab16167562-4k #1 a5b6157bb042a818b30a46e3486c77e3d165ec0f
+[  125.096870] Tainted: [O]=OOT_MODULE
+[  125.096870] Hardware name: linux,ranchu (DT)
+[  125.096877] Call trace:
+[  125.096877] dump_backtrace+0xec/0x128
+[  125.096915] show_stack+0x18/0x28
+[  125.096920] dump_stack_lvl+0x40/0xb8
+[  125.096925] dump_stack+0x18/0x28
+[  125.096932] dump_header+0x40/0x100
+[  125.096941] oom_kill_process+0x1c0/0x31c
+[  125.096941] out_of_memory+0x1dc/0x378
+[  125.096942] __alloc_pages_slowpath+0xcac/0x1420
+[  125.096951] __folio_alloc_noprof.cold+0x1cc/0x1fc
+[  125.096952] __filemap_get_folio+0x288/0x960
+[  125.096955] filemap_fault+0x2b0/0xca0
+[  125.096956] do_pte_missing+0x2b0/0x14fc
+[  125.096957] handle_mm_fault+0x218/0x640
+[  125.096957] do_page_fault+0x110/0x804
+[  125.096976] do_translation_fault+0x38/0x54
+[  125.096977] do_mem_abort+0x54/0x70
+[  125.096978] el0_ia+0x7c/0x134
+[  125.096979] el0t_64_sync_handler+0x64/0xf4
+[  125.096980] el0t_64_sync+0x1bc/0x1c0
+[  125.096981] Mem-Info:
+[  125.096981] active_anon:711934 inactive_anon:173234 isolated_anon:0
+ active_file:121 inactive_file:866 isolated_file:0
+ unevictable:11582 dirty:0 writeback:1
+ slab_reclaimable:7384 slab_unreclaimable:28802
+ mapped:12316 shmem:1117 pagetables:10235
+ sec_pagetables:0 bounce:0
+ kernel_misc_reclaimable:0
+ free:11796 free_pcp:643 free_cma:0
+[  125.096983] Node 0 active_anon:2847736kB inactive_anon:692936kB active_file:484kB inactive_file:3464kB unevictable:46328kB isolated(anon):0kB isolated(file):0kB mapped:49264kB dirty:0kB writeback:4kB shmem:4468kB shmem_thp:0kB shmem_pmdmapped:0kB anon_thp:0kB writeback_tmp:0kB kernel_stack:15476kB shadow_call_stack:0kB pagetables:40940kB sec_pagetables:0kB all_unreclaimable? no
+[  125.096984] DMA32 free:37100kB boost:0kB min:34192kB low:65832kB high:97472kB reserved_highatomic:0KB free_highatomic:0KB active_anon:2664968kB inactive_anon:128904kB active_file:0kB inactive_file:1840kB unevictable:41632kB writepending:0kB present:3145728kB managed:3042616kB mlocked:41632kB bounce:0kB free_pcp:1324kB local_pcp:1004kB free_cma:0kB
+[  125.096986] lowmem_reserve[]: 0 943 943
+[  125.096988] Normal free:10084kB boost:0kB min:10860kB low:20912kB high:30964kB reserved_highatomic:0KB free_highatomic:0KB active_anon:182676kB inactive_anon:564124kB active_file:0kB inactive_file:2732kB unevictable:4696kB writepending:4kB present:1048576kB managed:966548kB mlocked:4696kB bounce:0kB free_pcp:1248kB local_pcp:0kB free_cma:0kB
+[  125.096989] lowmem_reserve[]: 0 0 0
+[  125.096990] DMA32: 0*4kB 1*8kB (U) 7*16kB (U) 601*32kB (UE) 168*64kB (UE) 51*128kB (UE) 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 36632kB
+[  125.096993] Normal: 9*4kB (E) 170*8kB (UME) 228*16kB (UME) 69*32kB (UME) 41*64kB (UME) 1*128kB (M) 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 10004kB
+[  125.096996] 13828 total pagecache pages
+[  125.096998] 410 pages in swap cache
+[  125.096998] Free swap  = 208kB
+[  125.096998] Total swap = 3006868kB
+[  125.096999] 1048576 pages RAM
+[  125.096999] 0 pages HighMem/MovableOnly
+[  125.096999] 46285 pages reserved
+[  125.096999] 4096 pages cma reserved
+[  125.097179] Memory allocations:
+[  125.097180] 0 B        0 init/main.c:1477 func:do_initcalls
+[  125.097181] 0 B        0 init/do_mounts.c:186 func:mount_root_generic
+[  125.097182] 0 B        0 init/do_mounts.c:158 func:do_mount_root
+[  125.097182] 0 B        0 init/do_mounts.c:352 func:mount_nodev_root
+[  125.097185] 0 B        0 init/do_mounts_rd.c:241 func:rd_load_image
+[  125.097186] 0 B        0 init/do_mounts_rd.c:72 func:identify_ramdisk_image
+[  125.097186] 0 B        0 init/initramfs.c:507 func:unpack_to_rootfs
+[  125.097193] 0 B        0 init/initramfs.c:508 func:unpack_to_rootfs
+[  125.097193] 0 B        0 init/initramfs.c:509 func:unpack_to_rootfs
+[  125.097194] 0 B        0 init/initramfs.c:101 func:find_link
+[  125.097194] Tasks state (memory values in pages):
+[  125.097194] [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+[  125.097197] [     84]     0    84  2717459      775      313      398        64   200704       64         -1000 init
+[  125.097198] [     85]     0    85  2716916      822      397      383        42   233472        0         -1000 ueventd
+[  125.097201] [    263]  1092   263  2717028     1040      260      715        65   184320        0         -1000 prng_seeder
+[  125.097202] [    265]  1036   265  2733410     1342      459      816        67   237568      256         -1000 logd
+[  125.097203] [    266]  1069   266  2724191     1145      230      869        46   192512        0         -1000 lmkd
+[  125.097204] [    267]  1000   267  2719603      779      423      310        46   229376        0         -1000 servicemanager
+[  125.097204] [    268]  1000   268  2705683      658      294      317        47   208896        0         -1000 hwservicemanage
+[  125.097205] [    269]  2000   269  2693340      777      134      596        47   172032       64         -1000 sh
+[  125.097206] [    270]     0   270  2711720      880      126      690        64   114688        0         -1000 qemu-props
+[  125.097207] [    278]     0   278  2750048     1239      440      735        64   249856        0         -1000 binder:278_2
+[  125.097208] [    293]  1000   293  2725866     1073      261      748        64   204800        0         -1000 android.system.
+[  125.097208] [    294]  1017   294  2790409     1785      774      965        46   290816        0         -1000 keystore2
+[  125.097209] [    295]  9999   295  2709457     1018      252      719        47   200704        0         -1000 android.hardwar
+[  125.097210] [    296]  1000   296  2714211     1007      192      751        64   184320       64         -1000 android.hardwar
+[  125.097211] [    322]  1058   322  2701132      803      134      605        64   118784        0         -1000 tombstoned
+[  125.097211] [    407]     0   407  2814782     1444      580      799        65   294912        0         -1000 binder:407_3
+[  125.097212] [    408]  1066   408  2728744     1036      256      716        64   229376      192         -1000 statsd
+[  125.097213] [    409]     0   409  3750137     3397     2221     1080        96  1048576     9632         -1000 main
+[  125.097214] [    411]     0   411  2711920      948      232      652        64   200704        0         -1000 iptables-restor
+[  125.097215] [    412]     0   412  2693488      914      232      618        64   208896        0         -1000 ip6tables-resto
+[  125.097216] [    414]  1000   414  2718578      853      167      654        32   167936        0         -1000 allocator@1.0-s
+[  125.097217] [    415]  1041   415  2762343     1344      539      741        64   274432        0         -1000 audio.service
+[  125.097217] [    416]  1000   416  2849334     2447     1377     1006        64   425984        0         -1000 camera.provider
+[  125.097218] [    417]  1000   417  2728263     1044      254      726        64   176128        0         -1000 android.hardwar
+[  125.097219] [    418]  1013   418  2856266     1741      636     1041        64   417792      640         -1000 android.hardwar
+[  125.097219] [    419]  1001   419  2732245     1088      317      707        64   221184        0         -1000 android.hardwar
+[  125.097220] [    420]  1000   420  2723277     1031      285      682        64   208896        0         -1000 android.hardwar
+[  125.097221] [    422]  1000   422  2707584      999      220      715        64   192512        0         -1000 android.hardwar
+[  125.097221] [    425]  1010   425  2719127     1014      222      728        64   188416        0         -1000 android.hardwar
+[  125.097222] [    426]  1002   426  2714100     1035      255      716        64   180224        0         -1000 android.hardwar
+[  125.097223] [    427]  1000   427  2753683     2031     1278      689        64   278528      192         -1000 android.hardwar
+[  125.097224] [    428]  9999   428  2713448     1032      220      748        64   180224        0         -1000 android.hardwar
+[  125.097224] [    429]  9999   429  2716372     1012      219      725        68   172032        0         -1000 android.hardwar
+[  125.097225] [    433]  1064   433  2711576      983      192      724        67   155648        0         -1000 android.hardwar
+[  125.097226] [    434]  1013   434  2727892      964      192      708        64   167936        0         -1000 android.hardwar
+[  125.097227] [    435]  1080   435  2711491      946      192      722        32   172032        0         -1000 android.hardwar
+[  125.097227] [    436]  9999   436  2725156      967      192      708        67   167936        0         -1000 android.hardwar
+[  125.097228] [    437]  1000   437  2698586      964      160      737        67   167936        0         -1000 android.hardwar
+[  125.097229] [    450]  1000   450  2707515      951      160      727        64   155648        0         -1000 android.hardwar
+[  125.097229] [    451]  9999   451  2705440     1019      192      763        64   163840        0         -1000 android.hardwar
+[  125.097230] [    460]  1084   460  2731046      949      192      690        67   172032        0         -1000 android.hardwar
+[  125.097231] [    464]  9999   464  2694678     1004      224      748        32   167936        0         -1000 android.hardwar
+[  125.097232] [    465]  1013   465  2726769     1164      384      716        64   241664        0         -1000 android.hardwar
+[  125.097233] [    466]  1041   466  2851227     2421     1346     1011        64   421888       32         -1000 audioserver
+[  125.097233] [    467]  1076   467  2705635     1117      295      775        47   176128        0         -1000 credstore
+[  125.097234] [    468]  1072   468  2726211     1046      263      736        47   233472       96         -1000 binder:468_2
+[  125.097235] [    470]  1000   470  2854402     3086     2174      848        64   434176     2944         -1000 surfaceflinger
+[  125.097235] [    473]  1000   473  2730060     1628      830      734        64   233472      512         -1000 android.hardwar
+[  125.097236] [    475]  1000   475  2729932     1130      350      734        46   233472       64         -1000 android.hardwar
+[  125.097237] [    476]  1083   476  2716630     1018      255      718        45   200704       32         -1000 android.hardwar
+[  125.097237] [    496]  1019   496  2747485     1089      296      727        66   225280       64         -1000 drmserver
+[  125.097238] [    497]  9999   497  2698182      863      166      633        64   167936        0         -1000 traced_probes
+[  125.097239] [    498]  9999   498  2710361      831      102      663        66   188416      160         -1000 traced
+[  125.097239] [    499]  1036   499  2713611     1036      197      792        47   180224        0         -1000 logcat
+[  125.097240] [    500]  1002   500  2719881      840      125      669        46   126976        0         -1000 bt_vhci_forward
+[  125.097241] [    501]  1047   501  2814749     2180     1096     1020        64   405504        0         -1000 cameraserver
+[  125.097242] [    503]  1067   503  2708670     1020      260      714        46   192512        0         -1000 binder:503_2
+[  125.097242] [    504]     0   504  2723871     1330      468      798        64   241664        0         -1000 binder:504_2
+[  125.097243] [    505]  1040   505  2838182     1947      870     1013        64   405504      320         -1000 mediaextractor
+[  125.097244] [    507]  1013   507  2734041     1260      487      727        46   249856        0         -1000 mediametrics
+[  125.097244] [    517]  1013   517  2879703     2283     1191     1028        64   413696       64         -1000 mediaserver
+[  125.097245] [    519]     0   519  2721833      999      200      735        64   196608       32         -1000 storaged
+[  125.097246] [    524]  1046   524  2940953     2098      896     1010       192   544768      800         -1000 mediaswcodec
+[  125.097247] [    526]  1000   526  2710292      983      199      737        47   167936       32         -1000 gatekeeperd
+[  125.097247] [    690]  1000   690  5727498    20644     9090    11282       272  2662400    29974          -900 system_server
+[  125.097248] [    894]  1000   894  2727165      995      190      741        64   176128       64         -1000 android.hardwar
+[  125.097249] [    920]  1084   920  2709605     1085      320      701        64   184320        0         -1000 ot-daemon
+[  125.097250] [    925]  1084   925  2699013      847      128      673        46    98304        0         -1000 ot-rcp
+[  125.097251] [    932]     0   932  2709129     1097      287      744        66   229376       64         -1000 wpa_supplicant
+[  125.097251] [    948] 10199   948  4413399     6568     5443      815       310  1683456    26368          -800 ndroid.systemui
+[  125.097252] [   1000]  1021  1000  2733605      972      223      685        64   184320        0         -1000 android.hardwar
+[  125.097253] [   1018]  1053  1018 10550170     4033     2547     1454        32  1019904     9536         -1000 webview_zygote
+[  125.097254] [   1056]  1002  1056  4243102     5004     4162      741       101  1265664     9120          -700 droid.bluetooth
+[  125.097254] [   1058]  1073  1058  4133548     4758     3973      679       106  1093632     9184          -800 rkstack.process
+[  125.097255] [   1062]  1068  1062  4040505     3612     2872      639       101   974848     9152          -800 com.android.se
+[  125.097256] [   1069]  1001  1069  4214940     5095     4273      692       130  1187840     9696          -800 m.android.phone
+[  125.097256] [   1562]  1020  1562  2693488      962      167      731        64   139264        0         -1000 mdnsd
+[  125.097257] [   1595]  9999  1595  2714189     1069      199      803        67   151552       96         -1000 pmgd
+[  125.097258] [   1670] 10230  1670  4173326     4780     3935      732       113  1159168     9728          -700 rs.media.module
+[  125.097259] [   1739]  1000  1739  4049034     3699     2876      712       111   983040     9152          -800 or.multidisplay
+[  125.097259] [   3324]     0  3324  2765115     1186      365      755        66   294912      864         -1000 adbd
+[  125.097260] [   4907]     0  4907  2693341      741       40      654        47   172032      160          -950 sh
+[  125.097261] [   4926]     0  4926  4237320   834042   833380      598        64 12390400   689696             0 oom_test
+[  125.097261] [   4965]     0  4965  2697633      891      167      660        64   110592        0          -950 sleep
+[  125.097262] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=system-background,mems_allowed=0,global_oom,task_memcg=/system/uid_0/pid_3324,task=oom_test,pid=4926,uid=0
+[  125.097315] Out of memory: Killed process 4926 (oom_test) total-vm:16949280kB, anon-rss:3333520kB, file-rss:2392kB, shmem-rss:256kB, UID:0 pgtables:12100kB oom_score_adj:0
+[  125.439505] servicemanager: Caller(pid=4966,uid=10198,sid=u:r:priv_app:s0:c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  125.439854] servicemanager: Caller(pid=4966,uid=10198,sid=u:r:priv_app:s0:c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  125.444216] servicemanager: Caller(pid=4966,uid=10198,sid=u:r:priv_app:s0:c512,c768) Found mapper/ranchu in device VINTF manifest.
+[  125.673197] servicemanager: Caller(pid=4971,uid=10174,sid=u:r:untrusted_app_34:s0:c174,c256,c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  125.674109] servicemanager: Caller(pid=4971,uid=10174,sid=u:r:untrusted_app_34:s0:c174,c256,c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  125.676891] servicemanager: Caller(pid=4971,uid=10174,sid=u:r:untrusted_app_34:s0:c174,c256,c512,c768) Found mapper/ranchu in device VINTF manifest.
+[  126.321796] servicemanager: Caller(pid=690,uid=1000,sid=u:r:system_server:s0) Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[  126.643808] type=1400 audit(1796215611.076:20): avc:  denied  { read } for  comm="binder:690_6" name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=399 scontext=u:r:system_server:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+[  126.713607] type=1400 audit(1796215611.144:21): avc:  denied  { read } for  comm="binder:690_D" name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=399 scontext=u:r:system_server:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+[  126.784753] type=1400 audit(1796215611.216:22): avc:  denied  { read } for  comm="binder:690_13" name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=399 scontext=u:r:system_server:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+[  126.856172] type=1400 audit(1796215611.288:23): avc:  denied  { read } for  comm="binder:690_1" name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=399 scontext=u:r:system_server:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+[  126.879996] servicemanager: Caller(pid=5319,uid=10207,sid=u:r:gmscore_app:s0:c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  126.881087] servicemanager: Caller(pid=5319,uid=10207,sid=u:r:gmscore_app:s0:c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  126.881217] servicemanager: Caller(pid=5319,uid=10207,sid=u:r:gmscore_app:s0:c512,c768) Found mapper/ranchu in device VINTF manifest.
+[  127.812081] servicemanager: Caller(pid=5347,uid=10184,sid=u:r:untrusted_app_34:s0:c184,c256,c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  127.813226] servicemanager: Caller(pid=5347,uid=10184,sid=u:r:untrusted_app_34:s0:c184,c256,c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  127.819844] servicemanager: Caller(pid=5347,uid=10184,sid=u:r:untrusted_app_34:s0:c184,c256,c512,c768) Found mapper/ranchu in device VINTF manifest.
+[  128.497527] servicemanager: Isolated app with UID 99001 requested 'network_management', but the service is not allowed for isolated apps.
+[  128.519029] servicemanager: Isolated app with UID 99001 requested 'connectivity', but the service is not allowed for isolated apps.
+[  128.547023] servicemanager: Isolated app with UID 99001 requested 'content_capture', but the service is not allowed for isolated apps.
+[  131.111158] init: Untracked process (pid: 4907 name: (sh) ppid: 1 pgrp: 4905 state: Z) exited with status 143
+[  131.111191] init: Untracked process (pid: 4907 name: (sh) ppid: 1 pgrp: 4905 state: Z) did not have an associated service entry and will not be reaped
+[  131.866811] logd: logdr: UID=0 GID=0 PID=6845 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

@@ -1,0 +1,4 @@
+pid oom_score oom_score_adj rss_kB comando
+1475 718 0 308724 ./oom_test 300 
+1476 718 0 308728 ./oom_test 300 
+1477 718 0 308724 ./oom_test 300 

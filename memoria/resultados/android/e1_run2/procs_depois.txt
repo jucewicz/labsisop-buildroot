@@ -1,0 +1,95 @@
+oom_score_adj pid rss_kB nome
+905 5049 181556 com.google.android.googlequicksearchbox:googleapp           
+0 5187 161604 com.google.android.apps.photos                              
+0 5167 349536 com.google.android.apps.wellbeing                           
+0 5125 131012 com.google.android.apps.wallpaper                           
+0 5110 162048 com.google.android.gms                                      
+0 5092 241456 com.google.android.gms.persistent                           
+0 5015 281304 com.google.android.apps.nexuslauncher                       
+-700 1627 30644 com.google.android.providers.media.module                   
+-700 1061 53196 com.google.android.bluetooth                                
+-800 940 144968 com.android.systemui                                        
+-800 1709 16484 com.android.emulator.multidisplay                           
+-800 1044 55996 com.android.phone                                           
+-800 1040 16528 com.android.se                                              
+-800 1005 47564 com.android.networkstack.process                            
+-900 678 254352 system_server                                               
+-950 5401 5296 sort -rn 
+-950 5400 1804 sh /data/local/tmp/mem/procs.sh 
+-950 5398 3692 sh /data/local/tmp/mem/procs.sh 
+-950 5394 5196 sleep 1 
+-950 4844 3172 sh /data/local/tmp/mem/monitor.sh 1 
+-1000 976 4492 /vendor/bin/hw/android.hardware.gnss-service.ranchu 
+-1000 924 6120 /vendor/bin/hw/wpa_supplicant -Dnl80211 -iwlan0 -c/vendor/et
+-1000 919 3312 /apex/com.android.hardware.threadnetwork/bin/ot-rcp 1 
+-1000 913 5200 /apex/com.android.tethering/bin/ot-daemon -I thread-wpan --a
+-1000 886 4144 /vendor/bin/hw/android.hardware.biometrics.fingerprint-servi
+-1000 85 1648 /system/bin/ueventd 
+-1000 84 3012 /system/bin/init subcontext u:r:vendor_init:s0 16 
+-1000 523 3552 /system/bin/gatekeeperd /data/misc/gatekeeper 
+-1000 522 9740 media.swcodec oid.media.swcodec/bin/mediaswcodec 
+-1000 520 5196 /system/bin/storaged 
+-1000 519 9528 /system/bin/mediaserver 
+-1000 518 4612 media.metrics diametrics 
+-1000 517 9116 media.extractor aextractor 
+-1000 515 5256 /system/bin/installd 
+-1000 514 3744 /system/bin/incidentd 
+-1000 509 10080 /system/bin/cameraserver 
+-1000 508 3552 /vendor/bin/bt_vhci_forwarder -virtio_console_dev=/dev/bluet
+-1000 507 4148 /system/bin/logcat -f /dev/hvc1 *:V 
+-1000 501 3820 /system/bin/traced 
+-1000 500 3616 /system/bin/traced_probes 
+-1000 496 4620 /system/bin/drmserver 
+-1000 476 3972 /vendor/bin/hw/android.hardware.uwb-service /dev/hvc2 
+-1000 475 4016 /vendor/bin/hw/android.hardware.camera.provider.ranchu 
+-1000 474 8164 /vendor/bin/hw/android.hardware.graphics.allocator-service.r
+-1000 469 25692 /system/bin/surfaceflinger 
+-1000 467 5540 /system/bin/gpuservice 
+-1000 466 3916 /system/bin/credstore /data/misc/credstore 
+-1000 465 8512 /system/bin/audioserver 
+-1000 464 4728 /apex/com.google.android.widevine/bin/hw/android.hardware.dr
+-1000 463 3968 /apex/com.android.hardware.vibrator/bin/hw/android.hardware.
+-1000 459 3692 /apex/com.android.hardware.threadnetwork/bin/hw/android.hard
+-1000 458 3696 /apex/com.android.hardware.thermal/bin/hw/android.hardware.t
+-1000 457 3600 /apex/com.android.hardware.rebootescrow/bin/hw/android.hardw
+-1000 449 4700 /apex/com.android.hardware.power/bin/hw/android.hardware.pow
+-1000 447 4852 /apex/com.android.hardware.power/bin/hw/android.hardware.pow
+-1000 445 3936 /apex/com.android.hardware.contexthub/bin/hw/android.hardwar
+-1000 435 3964 /apex/com.android.hardware.cas/bin/hw/android.hardware.cas-s
+-1000 434 3612 /apex/com.android.hardware.authsecret/bin/hw/android.hardwar
+-1000 433 3772 /vendor/bin/hw/android.hardware.lights-service.example 
+-1000 432 3632 /vendor/bin/hw/android.hardware.identity-service.example 
+-1000 431 9112 /vendor/bin/hw/android.hardware.graphics.composer3-service.r
+-1000 430 5176 /vendor/bin/hw/android.hardware.bluetooth-service.default 
+-1000 427 4868 /vendor/bin/hw/android.hardware.wifi-service 
+-1000 426 3896 /vendor/bin/hw/android.hardware.usb-service.example 
+-1000 425 4192 /vendor/bin/hw/android.hardware.sensors-service.multihal 
+-1000 424 3996 /vendor/bin/hw/android.hardware.radio-service.ranchu 
+-1000 423 6680 /vendor/bin/hw/android.hardware.media.c2-service-goldfish 
+-1000 422 4980 /vendor/bin/hw/android.hardware.health-service.example 
+-1000 421 7348 /vendor/bin/hw/android.hardware.camera.provider@2.7-service-
+-1000 420 5468 /vendor/bin/hw/android.hardware.audio.service 
+-1000 417 3736 /system/system_ext/bin/hw/android.hidl.allocator@1.0-service
+-1000 411 3912 /system/bin/ip6tables-restore --noflush -w -v 
+-1000 410 3852 /system/bin/iptables-restore --noflush -w -v 
+-1000 409 17836 zygote64                                                    
+-1000 408 6432 /apex/com.android.os.statsd/bin/statsd 
+-1000 407 8800 /system/bin/netd 
+-1000 3292 7320 /apex/com.android.adbd/bin/adbd --root_seclabel=u:r:su:s0 --
+-1000 320 3348 /system/bin/tombstoned 
+-1000 294 4228 /apex/com.android.hardware.gatekeeper/bin/hw/android.hardwar
+-1000 293 4064 /vendor/bin/hw/android.hardware.security.keymint-service 
+-1000 292 9064 /system/bin/keystore2 /data/misc/keystore 
+-1000 291 4968 /system/bin/hw/android.system.suspend-service 
+-1000 276 5276 /system/bin/vold --blkid_context=u:r:blkid:s0 --blkid_untrus
+-1000 268 2888 /vendor/bin/qemu-props 
+-1000 267 3412 /system/bin/sh 
+-1000 266 3104 /system/system_ext/bin/hwservicemanager 
+-1000 265 5096 /system/bin/servicemanager 
+-1000 264 4912 /system/bin/lmkd 
+-1000 263 7036 /system/bin/logd 
+-1000 260 4184 /system/bin/prng_seeder 
+-1000 1577 4296 /system/bin/pmgd 
+-1000 1552 3792 /system/bin/mdnsd 
+-1000 1020 19232 webview_zygote                                              
+-1000 1 8048 /system/bin/init second_stage 

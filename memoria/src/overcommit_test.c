@@ -13,13 +13,17 @@
 
 #define BLOCO (1 << 20)	/* 1 MiB */
 
+/* Guarda o ponteiro numa variavel volatile para o compilador nao eliminar o
+ * malloc (o clang do NDK faz isso com -O2). */
+void *volatile sumidouro;
+
 int main(int argc, char **argv)
 {
 	long max = argc > 1 ? atol(argv[1]) : 4194304;
 	long n = 0;
 
 	while (n < max) {
-		if (malloc(BLOCO) == NULL) {
+		if ((sumidouro = malloc(BLOCO)) == NULL) {
 			printf("malloc falhou apos %ld MiB (%s)\n", n, strerror(errno));
 			fflush(stdout);
 			return 0;

@@ -1,0 +1,4 @@
+pid oom_score oom_score_adj rss_kB comando
+1628 718 0 308728 ./oom_test 300 
+1629 718 0 308728 ./oom_test 300 
+1630 718 0 308720 ./oom_test 300 

@@ -1,0 +1,89 @@
+[  872.928246] oom_test invoked oom-killer: gfp_mask=0x440dc0(GFP_KERNEL_ACCOUNT|__GFP_COMP|__GFP_ZERO), order=0, oom_score_adj=0
+[  872.928252] CPU: 0 PID: 1732 Comm: oom_test Not tainted 6.8.0-151-generic #151-Ubuntu
+[  872.928253] Call trace:
+[  872.928254]  dump_backtrace+0xa4/0x150
+[  872.928257]  show_stack+0x24/0x50
+[  872.928258]  dump_stack_lvl+0xc8/0x138
+[  872.928260]  dump_stack+0x1c/0x38
+[  872.928260]  dump_header+0x48/0x220
+[  872.928262]  oom_kill_process+0x1f8/0x3e0
+[  872.928264]  out_of_memory+0xe8/0x3a0
+[  872.928265]  __alloc_pages_may_oom+0x144/0x218
+[  872.928267]  __alloc_pages_slowpath.constprop.0+0x570/0x9a8
+[  872.928268]  __alloc_pages+0x2f0/0x3a8
+[  872.928268]  alloc_pages_mpol+0x94/0x290
+[  872.928270]  alloc_pages+0x6c/0x118
+[  872.928270]  __pte_alloc+0x48/0x1c0
+[  872.928271]  do_anonymous_page+0x348/0x400
+[  872.928272]  do_pte_missing+0xe4/0x3f8
+[  872.928273]  handle_pte_fault+0x12c/0x1a0
+[  872.928275]  __handle_mm_fault+0x27c/0x418
+[  872.928276]  handle_mm_fault+0xac/0x2e0
+[  872.928277]  do_page_fault+0xfc/0x538
+[  872.928282]  do_translation_fault+0x74/0xb8
+[  872.928284]  do_mem_abort+0x50/0xd0
+[  872.928285]  el0_da+0x4c/0x178
+[  872.928286]  el0t_64_sync_handler+0xdc/0x158
+[  872.928287]  el0t_64_sync+0x1b0/0x1b8
+[  872.928288] Mem-Info:
+[  872.928289] active_anon:935717 inactive_anon:14158 isolated_anon:0
+                active_file:166 inactive_file:48 isolated_file:0
+                unevictable:6624 dirty:10 writeback:1
+                slab_reclaimable:2485 slab_unreclaimable:11021
+                mapped:2109 shmem:259 pagetables:2429
+                sec_pagetables:0 bounce:0
+                kernel_misc_reclaimable:0
+                free:14833 free_pcp:74 free_cma:4448
+[  872.928290] Node 0 active_anon:3742868kB inactive_anon:56632kB active_file:664kB inactive_file:92kB unevictable:26496kB isolated(anon):0kB isolated(file):0kB mapped:8436kB dirty:40kB writeback:4kB shmem:1036kB shmem_thp:0kB shmem_pmdmapped:0kB anon_thp:0kB writeback_tmp:0kB kernel_stack:2048kB shadow_call_stack:520kB pagetables:9716kB sec_pagetables:0kB all_unreclaimable? no
+[  872.928292] Node 0 DMA free:48516kB boost:0kB min:38436kB low:48044kB high:57652kB reserved_highatomic:0KB active_anon:3357744kB inactive_anon:7168kB active_file:44kB inactive_file:0kB unevictable:0kB writepending:0kB present:3538944kB managed:3419248kB mlocked:0kB bounce:0kB free_pcp:68kB local_pcp:0kB free_cma:17792kB
+[  872.928294] lowmem_reserve[]: 0 0 560 560 560
+[  872.928296] Node 0 Normal free:10816kB boost:14880kB min:21496kB low:23148kB high:24800kB reserved_highatomic:0KB active_anon:384400kB inactive_anon:49632kB active_file:504kB inactive_file:116kB unevictable:26496kB writepending:152kB present:655360kB managed:574172kB mlocked:26496kB bounce:0kB free_pcp:228kB local_pcp:0kB free_cma:0kB
+[  872.928297] lowmem_reserve[]: 0 0 0 0 0
+[  872.928298] Node 0 DMA: 29*4kB (UM) 6*8kB (UM) 4*16kB (UM) 2*32kB (U) 1*64kB (C) 1*128kB (U) 1*256kB (U) 2*512kB (UC) 2*1024kB (UC) 0*2048kB 1*4096kB (U) 1*8192kB (U) 2*16384kB (UC) 0*32768kB = 48868kB
+[  872.928304] Node 0 Normal: 821*4kB (UME) 296*8kB (UME) 174*16kB (UME) 43*32kB (ME) 26*64kB (M) 0*128kB 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB 0*8192kB 0*16384kB 0*32768kB = 11476kB
+[  872.928308] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+[  872.928310] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=32768kB
+[  872.928311] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+[  872.928311] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=64kB
+[  872.928311] 2394 total pagecache pages
+[  872.928312] 0 pages in swap cache
+[  872.928312] Free swap  = 0kB
+[  872.928312] Total swap = 0kB
+[  872.928313] 1048576 pages RAM
+[  872.928313] 0 pages HighMem/MovableOnly
+[  872.928313] 50221 pages reserved
+[  872.928313] 8192 pages cma reserved
+[  872.928314] 0 pages hwpoisoned
+[  872.928314] Tasks state (memory values in pages):
+[  872.928314] [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+[  872.928315] [    284]     0   284    12558      894      224      670         0   110592        0          -250 systemd-journal
+[  872.928317] [    338]     0   338    88968     6592     4736     1856         0   122880        0         -1000 multipathd
+[  872.928318] [    355]     0   355     7306     1216      704      512         0    81920        0         -1000 systemd-udevd
+[  872.928319] [    535]   998   535     4696      800      256      544         0    86016        0             0 systemd-network
+[  872.928319] [    575]   992   575     5356     1056      480      576         0    86016        0             0 systemd-resolve
+[  872.928320] [    581]   997   581    22706      800      192      608         0    86016        0             0 systemd-timesyn
+[  872.928321] [    667]   101   667     2476      896      224      672         0    61440        0          -900 dbus-daemon
+[  872.928322] [    672]   991   672    77267      864      192      672         0   114688        0             0 polkitd
+[  872.928323] [    678]     0   678     4498      832      224      608         0    77824        0             0 systemd-logind
+[  872.928324] [    679]     0   679   118146     1216      512      704         0   147456        0             0 udisksd
+[  872.928325] [    709]     0   709    27634     2976     2304      672         0   122880        0             0 unattended-upgr
+[  872.928325] [    727]   103   727    55703      928      288      640         0    86016        0             0 rsyslogd
+[  872.928326] [    736]     0   736    99715     1184      512      672         0   155648        0             0 ModemManager
+[  872.928327] [    811]     0   811     1687      512       32      480         0    61440        0             0 cron
+[  872.928328] [    819]     0   819     1419      352        0      352         0    53248        0             0 agetty
+[  872.928329] [    914]     0   914     3028      736      256      480         0    65536        0         -1000 sshd
+[  872.928329] [   1381]     0  1381     4057      864      352      512         0    77824        0             0 sshd
+[  872.928330] [   1386]  1000  1386     5044     1024      480      544         0    86016        0           100 systemd
+[  872.928331] [   1387]  1000  1387     5564      622      366      256         0    77824        0           100 (sd-pam)
+[  872.928332] [   1453]  1000  1453     4113      806      390      416         0    77824        0             0 sshd
+[  872.928333] [   1454]  1000  1454     1762      416       32      384         0    53248        0             0 bash
+[  872.928333] [   1609]  1000  1609     4337      832      224      608         0    81920        0             0 sudo
+[  872.928334] [   1610]     0  1610      595      352        0      352         0    49152        0             0 sh
+[  872.928335] [   1613]     0  1613      595      352        0      352         0    45056        0             0 monitor.sh
+[  872.928336] [   1628]     0  1628    77663    77152    76800      352         0   659456        0             0 oom_test
+[  872.928337] [   1629]     0  1629    77663    77152    76800      352         0   667648        0             0 oom_test
+[  872.928337] [   1630]     0  1630    77663    77152    76800      352         0   667648        0             0 oom_test
+[  872.928338] [   1732]     0  1732   713224   709984   709632      352         0  5750784        0             0 oom_test
+[  872.928339] [   1736]     0  1736     1314      448        0      448         0    61440        0             0 sleep
+[  872.928339] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/user.slice/user-1000.slice/session-8.scope,task=oom_test,pid=1732,uid=0
+[  872.928346] Out of memory: Killed process 1732 (oom_test) total-vm:2852896kB, anon-rss:2838528kB, file-rss:1408kB, shmem-rss:0kB, UID:0 pgtables:5616kB oom_score_adj:0

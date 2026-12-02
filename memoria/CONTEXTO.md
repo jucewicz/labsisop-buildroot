@@ -91,29 +91,38 @@ Detalhes e números em `resultados/linux_arm64/E0_analise.md` e `resultados/linu
 - E2, modo 0: 288–292 GiB virtuais, depois morto pelo OOM (~590 MB de tabelas de páginas). Modo 2: `malloc` falha em 699–703 MiB e ninguém morre.
 - O evento inteiro dura ~0,2 s (o x86_64 no QEMU sem KVM levava ~30 s). Por isso o monitor de 1 s quase não pega nada. O script novo `scripts/grafico_alocacao.py` desenha a partir do log em ms do `oom_test`. O "travamento de ~10 s antes do OOM" visto no x86_64 é efeito da emulação: **não entra no artigo**.
 
-### 6.2 Android ARM64 (emulador do Android Studio)
+### 6.2 Android ARM64: FEITO (2026-12-02), e Linux refeito com 4 GB
 
-1. Android Studio → Device Manager → aparelho com imagem **ARM64 "Google APIs"** (não "Google Play"; a Google APIs permite `adb root`). Advanced: **RAM 2048 MB**, 2 núcleos.
-2. SDK Manager → SDK Tools → **NDK (Side by side)**.
-3. Compilar no Mac:
+Detalhes: **`resultados/ANALISE_LINUX_ANDROID.md`** (base para Resultados e Discussão) e
+**`resultados/REFERENCIAS_CONFERIDAS.md`** (o que cada fonte sustenta). Figura principal: `resultados/figuras/fig_e1_run1.png`.
 
-   ```sh
-   NDK=~/Library/Android/sdk/ndk/<versão>/toolchains/llvm/prebuilt/darwin-x86_64/bin
-   mkdir -p android-bin
-   $NDK/aarch64-linux-android30-clang -O2 -o android-bin/oom_test src/oom_test.c
-   $NDK/aarch64-linux-android30-clang -O2 -o android-bin/overcommit_test src/overcommit_test.c
-   ```
+**Decisão: os dois com 4 GB.** O emulador do Android 17 força no mínimo 4096 MB ("Increasing RAM size to 4096MB";
+testado com outras telas e com o AVF desligado). A VM Linux passou para 4 GB, reiniciou (kernel **6.8.0-151**) e
+E0/E1/E2 foram refeitos em `resultados/linux_arm64_4g/`. Os resultados com 2 GB (`linux_arm64/`) ficam como registro (mesmo comportamento).
 
-4. Com o emulador ligado: 3× `sh scripts/e1_android.sh resultados/android/e1_runN`, depois `python3 scripts/grafico.py resultados/android/e1_runN "Android (2 GB)"`.
-5. E2 no Android: `adb root`, `adb shell /data/local/tmp/mem/overcommit_test`, `adb shell dmesg | grep -i "killed process"`.
-6. Opcional (E3, compartilhamento pelo Zygote): `adb shell dumpsys meminfo <pacote>` de dois apps (PSS × RSS) e `/proc/<pid>/maps` mostrando bibliotecas do framework compartilhadas.
+**Ambiente Android:** Android Studio, AVD `Medium_Phone_API_37.0`, imagem "Google APIs" arm64-v8a (página de 4 KB),
+Android 17 / API 37, kernel 6.12.81-android16, 4 GB, 2 CPUs, zRAM de 3 GB (lz4). Boot frio a cada repetição
+(`scripts/rodar_e1_android.sh`). NDK 30.0.16248370; o `adb` fica em `~/Library/Android/sdk/platform-tools` (fora do PATH).
 
-**Pontos de atenção no `e1_android.sh` (não testado):**
-- Ele roda o `oom_test` com `oom_score_adj 0` (via `echo 0 > /proc/self/oom_score_adj` antes do `exec`), para ser comparável ao Linux. Registrar no artigo.
-- A lista de apps abertos está na variável `APPS`. Os pacotes que não existirem na imagem são ignorados. Conferir em `procs_antes.txt` se os apps ficaram com adj alto (cache).
-- As mortes do lmkd vêm do `logcat` (tag `lowmemorykiller`), e as do kernel, do `dmesg`. Se o formato da linha do lmkd for diferente, ajustar a regex em `android_kills.py`.
-- O emulador pode ter configurações de lmkd/zRAM diferentes de um celular real (registrar com `getprop | grep ro.lmk` e no `config.sh`).
-- **Hipóteses para conferir:** o lmkd mata os apps em cache **antes** de a RAM acabar (com MemAvailable ainda alto, por causa do PSI), o zRAM enche antes das mortes, e o kernel OOM quase não age.
+**Correções feitas:**
+- O clang do NDK **eliminava o `malloc`** do `oom_test`/`overcommit_test` com `-O2` (a 1ª tentativa "alocou" 588 milhões de MiB).
+  Corrigido com `volatile` em `src/`, e os dois sistemas foram recompilados com o mesmo código.
+- `e1_android.sh`: o uptime saía vazio (aspas no `adb shell`), corrigido. Scripts novos: `rodar_e1_android.sh`, `e2_android.sh`, `grafico_linux_android.py`.
+- A pasta `android/e2_prep` é só um E1 extra usado para reiniciar o emulador antes do E2 (não entra na análise); `android/e1_run0` foi o teste do script.
+- **Não** pôr `overcommit_memory=2` no Android: o sistema deixa de conseguir fazer `fork`.
+
+**Resultados-chave (3/3):**
+- Linux: o kernel só mata quando o MemAvailable chega a ~0; com vítimas adj 900 morrem as 3 e depois o `oom_test` (~3.665 MiB); com adj 0, só o `oom_test` (~2.770 MiB).
+- Android: o **lmkd** começa a matar com **~40% (720–785 MiB) ainda disponíveis**, em ordem estrita de adj
+  (cache ≥ 900 primeiro, ... até 0, inclusive o launcher), 57–63 mortes. Ele **nunca mata o `oom_test`**
+  (o lmkd só conhece os processos registrados pelo framework via `LMK_PROCPRIO`). Quem mata o `oom_test` é o **OOM killer do kernel**.
+  O zRAM enche (2,9 GB) antes disso. Os motivos no logcat são marcas d'água e swap baixo, não "device is not responding".
+- E0: Android `overcommit_memory=1`, `Committed_AS` ~194–203 GB em repouso, `watermark_scale_factor` 104 (Linux 10), `page-cluster` 0 (Linux 3), `max_map_count` 65530.
+- E2: Linux modo 0 ~610 GiB e depois OOM; modo 2 falha em ~1.660 MiB sem mortes. Android modo 1 para em **32.711 MiB pelo `max_map_count`** (SIGABRT, sem mortes);
+  no modo 2 o Android **não consegue nem fazer fork** (Committed_AS 78 GB ≫ CommitLimit 5 GB).
+- Limitações: emulador ≠ celular; páginas do `oom_test` comprimem demais no zRAM; kernels 6.8 × 6.12; 3 repetições.
+
+**Opcional ainda não feito:** E3 (Zygote, PSS × RSS com `dumpsys meminfo`).
 
 ## 7. Estrutura planejada do artigo (~3 páginas, duas colunas)
 
@@ -162,4 +171,5 @@ Livros:
 
 ## 9. Próximo passo imediato
 
-O Linux ARM64 está feito (6.1). Próximo: **6.2 Android ARM64**. O Android Studio **ainda não está instalado** no Mac: o aluno precisa instalar o Android Studio com o NDK e criar o emulador ARM64 "Google APIs" com 2 GB. Depois disso, a sessão controla o emulador pelo `adb` e testa o `e1_android.sh`.
+Os experimentos estão feitos (6.1 e 6.2). Próximo: **escrever o artigo** (seção 7), usando `resultados/ANALISE_LINUX_ANDROID.md`
+e `resultados/REFERENCIAS_CONFERIDAS.md`. Opcional antes: o E3 (Zygote). No fim: remover `/etc/sudoers.d/90-lab-memoria` da VM `lab-memoria` (ou apagar a VM).

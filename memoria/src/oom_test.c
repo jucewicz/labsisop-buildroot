@@ -20,6 +20,11 @@
 
 #define BLOCO (1 << 20)	/* 1 MiB */
 
+/* O ponteiro vai para uma variavel volatile e as escritas sao volatile: sem
+ * isso, o clang (NDK do Android) percebe que a memoria nunca e lida e
+ * elimina o malloc e as escritas com -O2. */
+void *volatile sumidouro;
+
 static double agora_ms(void)
 {
 	struct timespec t;
@@ -39,7 +44,7 @@ int main(int argc, char **argv)
 	fflush(stdout);
 
 	while (limite == 0 || n < limite) {
-		char *ptr = malloc(BLOCO);
+		volatile char *ptr = malloc(BLOCO);
 
 		if (ptr == NULL) {
 			printf("malloc falhou apos %ld MiB\n", n);
@@ -51,6 +56,7 @@ int main(int argc, char **argv)
 		for (long i = 0; i < BLOCO; i += pagina)
 			ptr[i] = 1;
 
+		sumidouro = (void *)ptr;
 		n++;
 		printf("%.0f ms %ld MiB\n", agora_ms() - inicio, n);
 		fflush(stdout);

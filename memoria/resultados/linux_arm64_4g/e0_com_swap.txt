@@ -1,0 +1,24 @@
+== sistema
+Linux lab-base 6.8.0-151-generic #151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:43:36 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+pagina: 4096
+MemTotal:        3993420 kB
+SwapTotal:       2097148 kB
+CommitLimit:     4093856 kB
+== swap
+Filename				Type		Size		Used		Priority
+/swap.img                               file		2097148		0		-2
+== /proc/sys/vm
+/proc/sys/vm/overcommit_memory       0 
+/proc/sys/vm/overcommit_ratio        50 
+/proc/sys/vm/overcommit_kbytes       0 
+/proc/sys/vm/swappiness              60 
+/proc/sys/vm/min_free_kbytes         45056 
+/proc/sys/vm/watermark_scale_factor  10 
+/proc/sys/vm/max_map_count           1048576 
+/proc/sys/vm/oom_kill_allocating_task 0 
+/proc/sys/vm/panic_on_oom            0 
+/proc/sys/vm/page-cluster            3 
+== zram
+== PSI de memoria
+some avg10=0.00 avg60=0.00 avg300=0.00 total=664
+full avg10=0.00 avg60=0.00 avg300=0.00 total=10

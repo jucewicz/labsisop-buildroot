@@ -1,0 +1,15 @@
+1
+65530
+CommitLimit:     5011448 kB
+Committed_AS:   78463588 kB
+execucao 1: status=134 Aborted  
+  mortes pelo lmkd: 0
+execucao 2: status=134 Aborted  
+  mortes pelo lmkd: 0
+execucao 3: status=134 Aborted  
+  mortes pelo lmkd: 0
+== log do overcommit_test (ultima execucao, modo padrao 1):
+31 GiB
+malloc falhou apos 32711 MiB (Out of memory)
+mmap failed: Out of memory
+Aborted 

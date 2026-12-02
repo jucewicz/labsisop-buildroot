@@ -1,0 +1,11 @@
+execucao 1: 
+  mortes no dmesg: 
+execucao 2: 
+  mortes no dmesg: 
+execucao 3: 
+  mortes no dmesg: 
+restaurado: 
+== nota (adicionada depois): a saida acima ficou vazia porque com overcommit_memory=2 o adb shell nao conseguia fazer fork:
+   1 /system/bin/sh: can't fork - try again
+  11 error: fork failed: Out of memory
+Committed_AS medido logo antes de ligar o modo 2: ver e2_overcommit_padrao.txt (78463588 kB) contra CommitLimit 5011448 kB
