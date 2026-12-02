@@ -1,0 +1,13 @@
+#!/bin/sh
+# Roda os tutoriais 4.1/4.2 automaticamente SO quando o kernel recebe
+# "tutmem=1" na linha de comando. Boot normal: nao faz nada.
+case "$1" in
+start)
+	grep -q "tutmem=2" /proc/cmdline && { sh /root/tut/run_tut2.sh 2>&1; echo "=== FIM DOS TUTORIAIS ==="; sync; poweroff -f; }
+	grep -q "tutmem=1" /proc/cmdline || exit 0
+	sh /root/tut/run_tut.sh 2>&1
+	echo "=== FIM DOS TUTORIAIS ==="
+	sync
+	poweroff -f
+	;;
+esac

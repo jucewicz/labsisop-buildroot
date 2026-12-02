@@ -1,0 +1,530 @@
+WARNING: Image format was not specified for 'output/images/rootfs_tut.ext2' and probing guessed raw.
+         Automatically detecting the format is dangerous for raw images, write operations on block 0 will be restricted.
+         Specify the 'raw' format explicitly to remove the restrictions.
+c[?7l[2J[0mSeaBIOS (version 1.16.3-debian-1.16.3-2)
+
+
+iPXE (https://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+06FCAE00+06F0AE00 CA00
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from ROM..c[?7l[2JLinux version 4.13.9 (codespace@codespaces-e3c220) (gcc version 11.3.0 (Buildroot -gfe796be2-dirty)) #9 SMP Wed Nov 11 21:56:41 UTC 2026
+x86/fpu: x87 FPU will use FXSAVE
+e820: BIOS-provided physical RAM map:
+BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff] reserved
+BIOS-e820: [mem 0x0000000000100000-0x0000000007fdffff] usable
+BIOS-e820: [mem 0x0000000007fe0000-0x0000000007ffffff] reserved
+BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
+Notice: NX (Execute Disable) protection missing in CPU!
+random: fast init done
+SMBIOS 3.0.0 present.
+DMI: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+tsc: Fast TSC calibration using PIT
+e820: last_pfn = 0x7fe0 max_arch_pfn = 0x100000
+MTRR: Disabled
+x86/PAT: MTRRs disabled, skipping PAT initialization too.
+x86/PAT: Configuration [0-7]: WB  WT  UC- UC  WB  WT  UC- UC  
+found SMP MP-table at [mem 0x000f5480-0x000f548f] mapped at [c00f5480]
+ACPI: Early table checksum verification disabled
+ACPI: RSDP 0x00000000000F5290 000014 (v00 BOCHS )
+ACPI: RSDT 0x0000000007FE1C52 000034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: FACP 0x0000000007FE1B06 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: DSDT 0x0000000007FE0040 001AC6 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: FACS 0x0000000007FE0000 000040
+ACPI: APIC 0x0000000007FE1B7A 000078 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: HPET 0x0000000007FE1BF2 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: WAET 0x0000000007FE1C2A 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+0MB HIGHMEM available.
+127MB LOWMEM available.
+  mapped low ram: 0 - 07fe0000
+  low ram: 0 - 07fe0000
+Zone ranges:
+  DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+  Normal   [mem 0x0000000001000000-0x0000000007fdffff]
+  HighMem  empty
+Movable zone start for each node
+Early memory node ranges
+  node   0: [mem 0x0000000000001000-0x000000000009efff]
+  node   0: [mem 0x0000000000100000-0x0000000007fdffff]
+Initmem setup node 0 [mem 0x0000000000001000-0x0000000007fdffff]
+Using APIC driver default
+ACPI: PM-Timer IO Port: 0x608
+ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+IOAPIC[0]: apic_id 0, version 32, address 0xfec00000, GSI 0-23
+ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+Using ACPI (MADT) for SMP configuration information
+smpboot: Allowing 1 CPUs, 0 hotplug CPUs
+e820: [mem 0x08000000-0xfffbffff] available for PCI devices
+Booting paravirtualized kernel on bare hardware
+clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+setup_percpu: NR_CPUS:8 nr_cpumask_bits:8 nr_cpu_ids:1 nr_node_ids:1
+percpu: Embedded 21 pages/cpu @c7ec8000 s55724 r0 d30292 u86016
+Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 32382
+Kernel command line: console=ttyS0 root=/dev/sda tutmem=1
+PID hash table entries: 512 (order: -1, 2048 bytes)
+Dentry cache hash table entries: 16384 (order: 4, 65536 bytes)
+Inode-cache hash table entries: 8192 (order: 3, 32768 bytes)
+Initializing CPU#0
+Initializing HighMem for node 0 (00000000:00000000)
+Memory: 120056K/130552K available (6009K kernel code, 470K rwdata, 1544K rodata, 644K init, 340K bss, 10496K reserved, 0K cma-reserved, 0K highmem)
+virtual kernel memory layout:
+    fixmap  : 0xfff0e000 - 0xfffff000   ( 964 kB)
+    pkmap   : 0xff800000 - 0xffc00000   (4096 kB)
+    vmalloc : 0xc87e0000 - 0xff7fe000   ( 880 MB)
+    lowmem  : 0xc0000000 - 0xc7fe0000   ( 127 MB)
+      .init : 0xc4de6000 - 0xc4e87000   ( 644 kB)
+      .data : 0xc4bde488 - 0xc4dd7800   (2020 kB)
+      .text : 0xc4600000 - 0xc4bde488   (6009 kB)
+Checking if this processor honours the WP bit even in supervisor mode...Ok.
+SLUB: HWalign=32, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+ftrace: allocating 24261 entries in 48 pages
+Hierarchical RCU implementation.
+	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=1.
+RCU: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+NR_IRQS: 2304, nr_irqs: 256, preallocated irqs: 16
+Console: colour VGA+ 80x25
+console [ttyS0] enabled
+tsc: Fast TSC calibration using PIT
+tsc: Detected 2596.111 MHz processor
+Calibrating delay loop (skipped), value calculated using timer frequency.. 5192.22 BogoMIPS (lpj=10384444)
+pid_max: default: 32768 minimum: 301
+ACPI: Core revision 20170531
+ACPI: 1 ACPI AML tables successfully acquired and loaded
+Mount-cache hash table entries: 1024 (order: 0, 4096 bytes)
+Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes)
+Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+Freeing SMP alternatives memory: 24K
+smpboot: Max logical packages: 1
+Enabling APIC mode:  Flat.  Using 1 I/O APICs
+..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+smpboot: CPU0: Intel QEMU Virtual CPU version 2.5+ (family: 0x6, model: 0x6, stepping: 0x3)
+Performance Events: PMU not available due to virtualization, using software events only.
+Hierarchical SRCU implementation.
+smp: Bringing up secondary CPUs ...
+smp: Brought up 1 node, 1 CPU
+smpboot: Total of 1 processors activated (5192.22 BogoMIPS)
+devtmpfs: initialized
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+futex hash table entries: 256 (order: 1, 8192 bytes)
+NET: Registered protocol family 16
+cpuidle: using governor ladder
+ACPI: bus type PCI registered
+PCI: PCI BIOS revision 2.10 entry at 0xfd1d9, last bus=0
+PCI: Using configuration type 1 for base access
+ACPI: Added _OSI(Module Device)
+ACPI: Added _OSI(Processor Device)
+ACPI: Added _OSI(3.0 _SCP Extensions)
+ACPI: Added _OSI(Processor Aggregator Device)
+ACPI: Interpreter enabled
+ACPI: (supports S0 S3 S5)
+ACPI: Using IOAPIC for interrupt routing
+PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+acpi PNP0A03:00: _OSC: OS supports [Segments]
+acpi PNP0A03:00: _OSC failed (AE_NOT_FOUND); disabling ASPM
+acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended PCI configuration space under this bridge.
+acpi resource window ([0x100000000-0x17fffffff] ignored, not CPU addressable)
+PCI host bridge to bus 0000:00
+pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+pci_bus 0000:00: root bus resource [mem 0x08000000-0xfebfffff window]
+pci_bus 0000:00: root bus resource [bus 00-ff]
+pci 0000:00:01.1: legacy IDE quirk: reg 0x10: [io  0x01f0-0x01f7]
+pci 0000:00:01.1: legacy IDE quirk: reg 0x14: [io  0x03f6]
+pci 0000:00:01.1: legacy IDE quirk: reg 0x18: [io  0x0170-0x0177]
+pci 0000:00:01.1: legacy IDE quirk: reg 0x1c: [io  0x0376]
+pci 0000:00:01.3: quirk: [io  0x0600-0x063f] claimed by PIIX4 ACPI
+pci 0000:00:01.3: quirk: [io  0x0700-0x070f] claimed by PIIX4 SMB
+ACPI: PCI Interrupt Link [LNKA] (IRQs 5 *10 11)
+ACPI: PCI Interrupt Link [LNKB] (IRQs 5 *10 11)
+ACPI: PCI Interrupt Link [LNKC] (IRQs 5 10 *11)
+ACPI: PCI Interrupt Link [LNKD] (IRQs 5 10 *11)
+ACPI: PCI Interrupt Link [LNKS] (IRQs *9)
+ACPI: Enabled 2 GPEs in block 00 to 0F
+pci 0000:00:02.0: vgaarb: setting as boot VGA device
+pci 0000:00:02.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none
+pci 0000:00:02.0: vgaarb: bridge control possible
+vgaarb: loaded
+SCSI subsystem initialized
+ACPI: bus type USB registered
+usbcore: registered new interface driver usbfs
+usbcore: registered new interface driver hub
+usbcore: registered new device driver usb
+Advanced Linux Sound Architecture Driver Initialized.
+PCI: Using ACPI for IRQ routing
+clocksource: Switched to clocksource refined-jiffies
+pnp: PnP ACPI init
+pnp: PnP ACPI: found 6 devices
+clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+clocksource: Switched to clocksource acpi_pm
+NET: Registered protocol family 2
+TCP established hash table entries: 1024 (order: 0, 4096 bytes)
+TCP bind hash table entries: 1024 (order: 1, 8192 bytes)
+TCP: Hash tables configured (established 1024 bind 1024)
+UDP hash table entries: 256 (order: 1, 8192 bytes)
+UDP-Lite hash table entries: 256 (order: 1, 8192 bytes)
+NET: Registered protocol family 1
+pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+pci 0000:00:01.0: PIIX3: Enabling Passive Release
+pci 0000:00:01.0: Activating ISA DMA hang workarounds
+pci 0000:00:02.0: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+workingset: timestamp_bits=30 max_order=15 bucket_order=0
+Block layer SCSI generic (bsg) driver version 0.4 loaded (major 254)
+io scheduler noop registered
+io scheduler deadline registered
+io scheduler cfq registered (default)
+io scheduler mq-deadline registered
+io scheduler kyber registered
+input: Power Button as /devices/LNXSYSTM:00/LNXPWRBN:00/input/input0
+ACPI: Power Button [PWRF]
+Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+00:04: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[drm] Found bochs VGA, ID 0xb0c5.
+[drm] Framebuffer size 16384 kB @ 0xfd000000, mmio @ 0xfebb0000.
+[TTM] Zone  kernel: Available graphics memory: 60040 kiB
+[TTM] Initializing pool allocator
+fbcon: bochsdrmfb (fb0) is primary device
+Console: switching to colour frame buffer device 128x48
+bochs-drm 0000:00:02.0: fb0: bochsdrmfb frame buffer device
+[drm] Initialized bochs-drm 1.0.0 20130925 for 0000:00:02.0 on minor 0
+scsi host0: ata_piix
+scsi host1: ata_piix
+ata1: PATA max MWDMA2 cmd 0x1f0 ctl 0x3f6 bmdma 0xc040 irq 14
+ata2: PATA max MWDMA2 cmd 0x170 ctl 0x376 bmdma 0xc048 irq 15
+e1000: Intel(R) PRO/1000 Network Driver - version 7.3.21-k8-NAPI
+e1000: Copyright (c) 1999-2006 Intel Corporation.
+ACPI: PCI Interrupt Link [LNKC] enabled at IRQ 11
+ata1.00: ATA-7: QEMU HARDDISK, 2.5+, max UDMA/100
+ata1.00: 122880 sectors, multi 16: LBA48 
+ata2.00: ATAPI: QEMU DVD-ROM, 2.5+, max UDMA/100
+ata1.00: configured for MWDMA2
+ata2.00: configured for MWDMA2
+scsi 0:0:0:0: Direct-Access     ATA      QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+scsi 1:0:0:0: CD-ROM            QEMU     QEMU DVD-ROM     2.5+ PQ: 0 ANSI: 5
+sd 0:0:0:0: [sda] 122880 512-byte logical blocks: (62.9 MB/60.0 MiB)
+sd 0:0:0:0: [sda] Write Protect is off
+sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+sd 0:0:0:0: [sda] Attached SCSI disk
+e1000 0000:00:03.0 eth0: (PCI:33MHz:32-bit) 52:54:00:12:34:56
+e1000 0000:00:03.0 eth0: Intel(R) PRO/1000 Network Connection
+ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+ehci-pci: EHCI PCI platform driver
+uhci_hcd: USB Universal Host Controller Interface driver
+usbcore: registered new interface driver usb-storage
+i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+serio: i8042 KBD port at 0x60,0x64 irq 1
+serio: i8042 AUX port at 0x60,0x64 irq 12
+usbcore: registered new interface driver usbhid
+usbhid: USB HID core driver
+input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+NET: Registered protocol family 10
+Segment Routing with IPv6
+sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+NET: Registered protocol family 17
+mce: Unable to init MCE device (rc: -5)
+Using IPI No-Shortcut mode
+sched_clock: Marking stable (1199253489, 0)->(1306183548, -106930059)
+ALSA device list:
+  No soundcards found.
+tsc: Refined TSC clocksource calibration: 2596.134 MHz
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x256bf8268dd, max_idle_ns: 440795235267 ns
+clocksource: Switched to clocksource tsc
+input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input3
+EXT4-fs (sda): couldn't mount as ext3 due to feature incompatibilities
+EXT4-fs (sda): mounting ext2 file system using the ext4 subsystem
+EXT4-fs (sda): mounted filesystem without journal. Opts: (null)
+VFS: Mounted root (ext2 filesystem) readonly on device 8:0.
+devtmpfs: mounted
+Freeing unused kernel memory: 644K
+Write protecting the kernel text: 6012k
+Write protecting the kernel read-only data: 1548k
+EXT4-fs (sda): re-mounted. Opts: block_validity,barrier,user_xattr
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Seeding 2048 bits and crediting
+random: crng init done
+Saving 2048 bits of creditable seed for next boot
+Starting network: IPv6: ADDRCONF(NETDEV_UP): eth0: link is not ready
+e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+udhcpc: started, v1.36.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 10.0.2.15, server 10.0.2.2
+udhcpc: lease of 10.0.2.15 obtained from 10.0.2.2, lease time 86400
+deleting routers
+adding dns 10.0.2.3
+OK
+Starting dropbear sshd: OK
+
+################ AMBIENTE ################
+Linux buildroot 4.13.9 #9 SMP Wed Nov 11 21:56:41 UTC 2026 i686 GNU/Linux
+console=ttyS0 root=/dev/sda tutmem=1
+
+################ 4.1 sec2: free ################
+               total        used        free      shared  buff/cache   available
+Mem:             117           5         107           0           5         107
+Swap:              0           0           0
+
+################ 4.1 sec3: /proc/meminfo ################
+MemTotal:         120724 kB
+MemFree:          109652 kB
+MemAvailable:     109892 kB
+Buffers:             332 kB
+Cached:             3160 kB
+SwapCached:            0 kB
+Active:             3576 kB
+Inactive:            676 kB
+Active(anon):        788 kB
+Inactive(anon):       28 kB
+Active(file):       2788 kB
+Inactive(file):      648 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+HighTotal:             0 kB
+HighFree:              0 kB
+LowTotal:         120724 kB
+LowFree:          109652 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+Dirty:                24 kB
+Writeback:             0 kB
+AnonPages:           796 kB
+Mapped:             2436 kB
+Shmem:                56 kB
+Slab:               4944 kB
+SReclaimable:       1984 kB
+SUnreclaim:         2960 kB
+KernelStack:         336 kB
+PageTables:          108 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:       60360 kB
+Committed_AS:       8936 kB
+VmallocTotal:     901240 kB
+VmallocUsed:           0 kB
+VmallocChunk:          0 kB
+DirectMap4k:       20352 kB
+DirectMap4M:      110592 kB
+
+################ 4.1 sec4: vmstat ################
+       120724 K total memory
+         5588 K used memory
+         3620 K active memory
+          696 K inactive memory
+       109624 K free memory
+          336 K buffer memory
+         5176 K swap cache
+            0 K total swap
+            0 K used swap
+            0 K free swap
+          246 non-nice user cpu ticks
+            0 nice user cpu ticks
+          175 system cpu ticks
+          164 idle cpu ticks
+            1 IO-wait cpu ticks
+            0 IRQ cpu ticks
+            6 softirq cpu ticks
+            0 stolen cpu ticks
+         3264 pages paged in
+            5 pages paged out
+            0 pages swapped in
+            0 pages swapped out
+         2181 interrupts
+         3923 CPU context switches
+   1796217446 boot time
+          116 forks
+
+################ 4.1 sec5: top (1 iteracao) ################
+top - 13:17:32 up 0 min,  0 users,  load average: 0.08, 0.02, 0.01
+Tasks:  43 total,   1 running,  42 sleeping,   0 stopped,   0 zombie
+%Cpu0  :  11.1/5.6    17[||        ]
+GiB Mem :  9.4/0.1      [          ]
+GiB Swap:  0.0/0.0      [          ]
+
+  PID USER      PR  NI    VIRT    RES  %CPU  %MEM     TIME+ S COMMAND
+    1 root      20   0    2.9m   0.3m   0.0   0.3   0:01.14 S init
+   52 root      20   0    2.9m   1.6m   0.0   1.3   0:00.04 S  `- /bin/sh /etc+
+  108 root      20   0    2.9m   0.2m   0.0   0.2   0:00.06 S      `- /bin/sh +
+  110 root      20   0    2.9m   1.8m   0.0   1.5   0:00.08 S          `- sh /+
+  117 root      20   0    3.1m   1.3m   0.0   1.1   0:00.05 R              `- +
+  118 root      20   0    2.9m   0.2m   0.0   0.2   0:00.00 S              `- +
+   56 root      20   0    2.9m   0.2m   0.0   0.2   0:00.04 S  `- /sbin/syslog+
+   60 root      20   0    2.9m   0.2m   0.0   0.2   0:00.04 S  `- /sbin/klogd +
+
+################ 4.1 sec6.2: /proc/buddyinfo ################
+Node 0, zone      DMA      1      1      0      1      2      1      1      0      1      1      3 
+Node 0, zone   Normal     11     11      6      2      4      3      2      1      3      1     21 
+
+################ 4.1 sec6.6: /proc/slabinfo (inicio) ################
+slabinfo - version: 2.1
+# name            <active_objs> <num_objs> <objsize> <objperslab> <pagesperslab> : tunables <limit> <batchcount> <sharedfactor> : slabdata <active_slabs> <num_slabs> <sharedavail>
+ip6-frags              0      0    136   30    1 : tunables    0    0    0 : slabdata      0      0      0
+RAWv6                 10     10    800   10    2 : tunables    0    0    0 : slabdata      1      1      0
+UDPv6                  9      9    864    9    2 : tunables    0    0    0 : slabdata      1      1      0
+tw_sock_TCPv6          0      0    184   22    1 : tunables    0    0    0 : slabdata      0      0      0
+request_sock_TCPv6      0      0    232   17    1 : tunables    0    0    0 : slabdata      0      0      0
+TCPv6                 19     19   1664   19    8 : tunables    0    0    0 : slabdata      1      1      0
+sgpool-128            12     12   2560   12    8 : tunables    0    0    0 : slabdata      1      1      0
+sgpool-64             12     12   1280   12    4 : tunables    0    0    0 : slabdata      1      1      0
+jbd2_transaction_s      0      0    160   25    1 : tunables    0    0    0 : slabdata      0      0      0
+jbd2_journal_head      0      0     64   64    1 : tunables    0    0    0 : slabdata      0      0      0
+jbd2_revoke_table_s      0      0     16  256    1 : tunables    0    0    0 : slabdata      0      0      0
+ext4_inode_cache     108    108    664   12    2 : tunables    0    0    0 : slabdata      9      9      0
+ext4_allocation_context     39     39    104   39    1 : tunables    0    0    0 : slabdata      1      1      0
+ext4_prealloc_space     56     56     72   56    1 : tunables    0    0    0 : slabdata      1      1      0
+ext4_extent_status    128    128     32  128    1 : tunables    0    0    0 : slabdata      1      1      0
+mbcache              102    102     40  102    1 : tunables    0    0    0 : slabdata      1      1      0
+kioctx                12     12    320   12    1 : tunables    0    0    0 : slabdata      1      1      0
+dio                    0      0    352   11    1 : tunables    0    0    0 : slabdata      0      0      0
+pid_namespace          0      0    104   39    1 : tunables    0    0    0 : slabdata      0      0      0
+posix_timers_cache      0      0    152   26    1 : tunables    0    0    0 : slabdata      0      0      0
+xfrm_dst_cache         0      0    288   14    1 : tunables    0    0    0 : slabdata      0      0      0
+PING                  12     12    640   12    2 : tunables    0    0    0 : slabdata      1      1      0
+RAW                   12     12    672   12    2 : tunables    0    0    0 : slabdata      1      1      0
+
+################ 4.1 sec7.1: teste1 (malloc sem escrever), overcommit_memory=0 ################
+status=0
+got 3054 MiB
+got 3055 MiB
+malloc failure after 3055 MiB
+--- dmesg:
+
+################ 4.1 sec7.1: teste2 (malloc + memset) ################
+status=137
+Killed
+--- dmesg:
+teste2 invoked oom-killer: gfp_mask=0x14280ca(GFP_HIGHUSER_MOVABLE|__GFP_ZERO), nodemask=(null),  order=0, oom_score_adj=0
+Out of memory: Kill process 129 (teste2) score 893 or sacrifice child
+Killed process 129 (teste2) total-vm:113212kB, anon-rss:111076kB, file-rss:0kB, shmem-rss:0kB
+
+################ 4.1 sec7.1: teste3 (aloca tudo, usa depois) ################
+status=137
+Killed
+--- dmesg:
+teste3 invoked oom-killer: gfp_mask=0x14280ca(GFP_HIGHUSER_MOVABLE|__GFP_ZERO), nodemask=(null),  order=0, oom_score_adj=0
+Out of memory: Kill process 135 (teste3) score 891 or sacrifice child
+Killed process 135 (teste3) total-vm:3143756kB, anon-rss:107916kB, file-rss:0kB, shmem-rss:0kB
+
+################ 4.1: programa do professor (1 byte por pagina) ################
+status=137
+Killed
+--- dmesg:
+professor invoked oom-killer: gfp_mask=0x14201ca(GFP_HIGHUSER_MOVABLE|__GFP_COLD), nodemask=(null),  order=0, oom_score_adj=0
+Out of memory: Kill process 141 (professor) score 891 or sacrifice child
+Killed process 141 (professor) total-vm:114240kB, anon-rss:110872kB, file-rss:0kB, shmem-rss:0kB
+
+################ 4.1 sec7.2: overcommit_memory=2, ratio=50 ################
+CommitLimit:       60360 kB
+Committed_AS:       9004 kB
+status=0
+got 47 MiB
+got 48 MiB
+malloc failure after 48 MiB
+--- dmesg:
+status=0
+got 47 MiB
+got 48 MiB
+malloc failure after 48 MiB
+--- dmesg:
+
+################ 4.1 sec7.2: overcommit_ratio=80 ################
+CommitLimit:       96576 kB
+Committed_AS:       8968 kB
+status=0
+--- dmesg:
+
+################ 4.1 sec7.3: pilha ################
+ulimit -s: 8192
+stack size: current 8388608 max: -1
+Segmentation fault
+ls com pilha de 10 KiB: status=139
+stack size: current 102400 max: 102400
+aumentar o soft acima do hard (200 > 100): status=0
+stack size: current -1 max: -1
+
+################ 4.2 sec3: programa de segmentos (2 execucoes, para ver ASLR) ################
+1
+
+Pid of the process is = 174
+Addresses which fall into:
+ 1) Data  segment = 0x47b008
+ 2) BSS   segment = 0x47b014
+ 3) Code  segment = 0x4781de
+ 4) Stack segment = 0xbfc06658
+
+################ 4.2 sec5: /proc/174/maps ################
+00477000-00478000 r--p 00000000 08:00 1930       /root/tut/seg
+00478000-00479000 r-xp 00001000 08:00 1930       /root/tut/seg
+00479000-0047a000 r--p 00002000 08:00 1930       /root/tut/seg
+0047a000-0047b000 r--p 00002000 08:00 1930       /root/tut/seg
+0047b000-0047c000 rw-p 00003000 08:00 1930       /root/tut/seg
+0047c000-0049e000 rw-p 00000000 00:00 0          [heap]
+b7e0f000-b7e31000 r--p 00000000 08:00 159        /lib/libc.so.6
+b7e31000-b7f54000 r-xp 00022000 08:00 159        /lib/libc.so.6
+b7f54000-b7fab000 r--p 00145000 08:00 159        /lib/libc.so.6
+b7fab000-b7fac000 ---p 0019c000 08:00 159        /lib/libc.so.6
+b7fac000-b7fae000 r--p 0019c000 08:00 159        /lib/libc.so.6
+b7fae000-b7fb0000 rw-p 0019e000 08:00 159        /lib/libc.so.6
+b7fb0000-b7fbb000 rw-p 00000000 00:00 0 
+b7fbb000-b7fbe000 r--p 00000000 00:00 0          [vvar]
+b7fbe000-b7fc0000 r-xp 00000000 00:00 0          [vdso]
+b7fc0000-b7fc1000 r--p 00000000 08:00 154        /lib/ld-linux.so.2
+b7fc1000-b7fdd000 r-xp 00001000 08:00 154        /lib/ld-linux.so.2
+b7fdd000-b7fe7000 r--p 0001d000 08:00 154        /lib/ld-linux.so.2
+b7fe7000-b7fe9000 r--p 00026000 08:00 154        /lib/ld-linux.so.2
+b7fe9000-b7fea000 rw-p 00028000 08:00 154        /lib/ld-linux.so.2
+bfbe7000-bfc08000 rw-p 00000000 00:00 0          [stack]
+
+################ 4.2 sec4: modulo mem_exp (pid=174) ################
+modprobe: module mem_exp not found in modules.dep
+mem_exp: loading out-of-tree module taints kernel.
+Processo ID: 174
+seg[174]
+
+A struct mm_struct tem 21 VMAs.
+1)   Inicio em 0x477000, Termina em 0x478000
+2)   Inicio em 0x478000, Termina em 0x479000
+3)   Inicio em 0x479000, Termina em 0x47a000
+4)   Inicio em 0x47a000, Termina em 0x47b000
+5)   Inicio em 0x47b000, Termina em 0x47c000
+6)   Inicio em 0x47c000, Termina em 0x49e000
+7)   Inicio em 0xb7e0f000, Termina em 0xb7e31000
+8)   Inicio em 0xb7e31000, Termina em 0xb7f54000
+9)   Inicio em 0xb7f54000, Termina em 0xb7fab000
+10)   Inicio em 0xb7fab000, Termina em 0xb7fac000
+11)   Inicio em 0xb7fac000, Termina em 0xb7fae000
+12)   Inicio em 0xb7fae000, Termina em 0xb7fb0000
+13)   Inicio em 0xb7fb0000, Termina em 0xb7fbb000
+14)   Inicio em 0xb7fbb000, Termina em 0xb7fbe000
+15)   Inicio em 0xb7fbe000, Termina em 0xb7fc0000
+16)   Inicio em 0xb7fc0000, Termina em 0xb7fc1000
+17)   Inicio em 0xb7fc1000, Termina em 0xb7fdd000
+18)   Inicio em 0xb7fdd000, Termina em 0xb7fe7000
+19)   Inicio em 0xb7fe7000, Termina em 0xb7fe9000
+20)   Inicio em 0xb7fe9000, Termina em 0xb7fea000
+21)   Inicio em 0xbfbe7000, Termina em 0xbfc08000
+Segmento de Codigo start = 0x477000, end = 0x47833d 
+Segmento de dados start = 0x47aed4, end = 0x47b00c
+Segmento de pilha start = 0xbfc06740
+Saindo do módulo.
+
+################ 4.2: segunda execucao do seg ################
+
+Pid of the process is = 183
+Addresses which fall into:
+ 1) Data  segment = 0x4ea008
+ 2) BSS   segment = 0x4ea014
+ 3) Code  segment = 0x4e71de
+ 4) Stack segment = 0xbff10b48
+=== FIM DOS TUTORIAIS ===
+reboot: Power down

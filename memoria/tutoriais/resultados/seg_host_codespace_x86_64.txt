@@ -1,0 +1,16 @@
+x86_64
+2
+
+Pid of the process is = 17029
+Addresses which fall into:
+ 1) Data  segment = 0x58344529e010
+ 2) BSS   segment = 0x58344529e024
+ 3) Code  segment = 0x58344529b1c9
+ 4) Stack segment = 0x7ffc1ed0c364
+
+Pid of the process is = 17032
+Addresses which fall into:
+ 1) Data  segment = 0x650f59391010
+ 2) BSS   segment = 0x650f59391024
+ 3) Code  segment = 0x650f5938e1c9
+ 4) Stack segment = 0x7fff6aa33144

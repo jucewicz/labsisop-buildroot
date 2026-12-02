@@ -1,0 +1,26 @@
+aarch64
+2
+
+Pid of the process is = 3448
+Addresses which fall into:
+ 1) Data  segment = 0xbbe17df80010
+ 2) BSS   segment = 0xbbe17df80018
+ 3) Code  segment = 0xbbe17df60958
+ 4) Stack segment = 0xffffeb89d8f4
+bbe17df60000-bbe17df61000 r-xp 00000000 08:02 131092                     /tmp/seg
+bbe17df7f000-bbe17df80000 r--p 0000f000 08:02 131092                     /tmp/seg
+bbe17df80000-bbe17df81000 rw-p 00010000 08:02 131092                     /tmp/seg
+bbe1951d8000-bbe1951f9000 rw-p 00000000 00:00 0                          [heap]
+ffffeb87d000-ffffeb89e000 rw-p 00000000 00:00 0                          [stack]
+
+Pid of the process is = 3451
+Addresses which fall into:
+ 1) Data  segment = 0xb6bf8ff20010
+ 2) BSS   segment = 0xb6bf8ff20018
+ 3) Code  segment = 0xb6bf8ff00958
+ 4) Stack segment = 0xffffdb8e8884
+b6bf8ff00000-b6bf8ff01000 r-xp 00000000 08:02 131092                     /tmp/seg
+b6bf8ff1f000-b6bf8ff20000 r--p 0000f000 08:02 131092                     /tmp/seg
+b6bf8ff20000-b6bf8ff21000 rw-p 00010000 08:02 131092                     /tmp/seg
+b6bfc6734000-b6bfc6755000 rw-p 00000000 00:00 0                          [heap]
+ffffdb8c8000-ffffdb8e9000 rw-p 00000000 00:00 0                          [stack]

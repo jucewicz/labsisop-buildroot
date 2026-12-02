@@ -169,7 +169,18 @@ Livros:
 
 **Regra:** frase sobre **como um sistema funciona** → referência. Frase sobre **o que aconteceu no experimento** → dado próprio (tabela, figura ou log).
 
+### 6.3 Tutoriais 4.1 e 4.2: FEITOS no Buildroot (2026-12-02)
+
+Resumo: **`tutoriais/RESUMO_TUTORIAIS.md`**; logs em `tutoriais/resultados/`; fontes em `tutoriais/src` e `tutoriais/mem_exp`.
+- Ambiente: Codespace `improved-space-enigma`, Buildroot Linux **4.13.9 i686**, QEMU com 128 MB (linha do `start-qemu.sh`), sem swap.
+- Execução automática: os programas e o módulo foram colocados numa **cópia** da imagem (`output/images/rootfs_tut.ext2`), com o script de boot `S99tutmem` (só roda com `tutmem=1` ou `tutmem=2` no kernel). A imagem original não foi alterada.
+  No Codespace ficaram, sem commit: `custom-scripts/memoria/`, `modules/mem_exp/`, e os programas e o `mem_exp.ko` em `output/target`.
+- Atenção: o `make` completo do Buildroot **falha** neste Codespace (reconfiguração do kernel `linux-4.13.9`). As pastas e o download que ele criou foram removidos.
+- Destaques: o teste1 para em **3055 MiB por limite de endereçamento de 32 bits** (sem OOM; no tutorial em 64 bits, 176.956 MiB e Killed); teste2, teste3 e o programa do professor → OOM killer; modo 2 → 47 MiB (ratio 50) e 82 MiB (ratio 80);
+  o módulo `mem_exp` compila sem mudança no 4.13 e confirma as 21 VMAs do `maps`; ASLR ativo no Buildroot e nos hosts.
+- No artigo: 1 frase na Metodologia; opcional, 1 frase sobre o módulo não compilar no 6.x (lista de VMAs → maple tree no 6.1; **conferir a referência**).
+
 ## 9. Próximo passo imediato
 
-Os experimentos estão feitos (6.1 e 6.2). Próximo: **escrever o artigo** (seção 7), usando `resultados/ANALISE_LINUX_ANDROID.md`
+Os experimentos e os tutoriais estão feitos (6.1, 6.2 e 6.3). Próximo: **escrever o artigo** (seção 7), usando `resultados/ANALISE_LINUX_ANDROID.md`
 e `resultados/REFERENCIAS_CONFERIDAS.md`. Opcional antes: o E3 (Zygote). No fim: remover `/etc/sudoers.d/90-lab-memoria` da VM `lab-memoria` (ou apagar a VM).
