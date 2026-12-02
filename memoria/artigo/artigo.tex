@@ -51,8 +51,8 @@ pelos objetivos de cada sistema.
 
 \section{Fundamentação}
 \textbf{Linux.} O kernel promete memória virtual além da física (\emph{overcommit}). No modo padrão
-(\texttt{overcommit\_memory}=0), uma heurística recusa só pedidos obviamente exagerados; no modo 1, aceita
-tudo; no modo 2, o total prometido (\texttt{Committed\_AS}) não pode passar de \texttt{CommitLimit} $\approx$
+(\texttt{overcommit\_memory}=0), uma heurística recusa só pedidos obviamente exagerados; no modo 1, não recusa
+pedidos pela contabilidade de comprometimento (outros limites, como \texttt{max\_map\_count}, continuam valendo); no modo 2, o total prometido (\texttt{Committed\_AS}) não pode passar de \texttt{CommitLimit} $\approx$
 \emph{swap} + RAM $\times$ \texttt{overcommit\_ratio}/100 (padrão: 50\%), e o erro aparece na alocação em vez de matar o processo~\cite{overcommit}.
 As páginas só ocupam RAM quando são tocadas pela primeira vez. Quando a RAM acaba, o kernel tenta recuperar
 páginas, e só se essa recuperação falhar chama o OOM killer~\cite{gorman}. Este escolhe a vítima pela
@@ -139,9 +139,9 @@ padrão. No Linux, com as vítimas em adj~0 morreu apenas o \texttt{oom\_test} (
 morreram as três vítimas e depois o \texttt{oom\_test}. A primeira morte ocorreu quando o \texttt{oom\_test}
 já havia consumido toda a memória disponível. Com o zRAM ligado, o padrão se manteve: as mesmas
 vítimas, na mesma ordem, e a primeira morte só quando a RAM \emph{e} o zRAM se esgotaram (restavam
-5--28~MiB); o \texttt{oom\_test} chegou a 6,5~GB. No Android, a primeira morte veio com 717--785~MiB
+5--28~MiB nos dois juntos); o \texttt{oom\_test} chegou a 6,5~GB. No Android, a primeira morte veio com 717--785~MiB
 ainda disponíveis: ${\approx}\,40\%$ dos ${\approx}\,1.860$~MiB disponíveis no início do teste
-(${\approx}\,19\%$ da RAM); somando o zRAM livre, restavam ${\approx}\,74\%$ da memória utilizável. O lmkd matou 57--63 processos, na ordem dos níveis de adj, do cache (985--900) até o
+(${\approx}\,19\%$ da RAM), e o zRAM ainda tinha pelo menos 2,3 dos 2,9~GiB livres. O lmkd matou 57--63 processos, na ordem dos níveis de adj, do cache (985--900) até o
 primeiro plano (0), incluindo a tela inicial. O zRAM encheu (2,9~GB). O lmkd \emph{nunca} matou o
 \texttt{oom\_test}: quem o encerrou foi o OOM killer do kernel. Os motivos registrados pelo lmkd foram
 marcas d'água violadas e \emph{swap} baixo.
@@ -152,13 +152,14 @@ marcas d'água violadas e \emph{swap} baixo.
 \caption{E1 (repetição 1). Curva: memória alocada pelo \texttt{oom\_test}. Esquerda (Linux): linhas
 tracejadas são as mortes pelo OOM killer do kernel (vítimas com adj~900 em vermelho). Direita (Android):
 cada ponto é uma morte pelo lmkd, na altura do \texttt{oom\_score\_adj} da vítima (eixo direito); a linha
-preta é a morte do \texttt{oom\_test} pelo kernel.}
+preta é a morte do \texttt{oom\_test} pelo kernel; os 3255~MiB indicados são o RSS do processo (páginas na RAM)
+nesse instante, enquanto a curva mostra o total alocado (5,9~GB), cujo restante estava no zRAM.}
 \label{fig:e1}
 \end{figure*}
 
 \begin{table}[t]
 \centering\small
-\caption{E1: falta de memória (3 repetições; no Linux, vítimas em adj 900; ``RAM+zRAM livres'' na 1ª morte).}
+\caption{E1: falta de memória (3 repetições; no Linux, vítimas em adj 900; valores na 1ª morte).}
 \label{tab:e1}
 \footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lccc@{}}
@@ -167,7 +168,7 @@ preta é a morte do \texttt{oom\_test} pelo kernel.}
 \midrule
 Quem mata & kernel & kernel & lmkd + kernel \\
 RAM disp.\ na 1ª morte & ${\approx}\,0$ & ${\approx}\,0$ & 717--785 MiB \\
-RAM+zRAM livres & -- & 5--28 MiB & ${\approx}\,3{,}2$ GiB \\
+zRAM livre na 1ª morte & -- & ${\approx}\,0$ & ${\geq}\,2{,}3$ GiB \\
 Processos mortos & 4 & 4 & 57--63 \\
 Critério & tam.\ + adj & tam.\ + adj & adj \\
 Quem mata o \texttt{oom\_test} & kernel & kernel & kernel \\
@@ -182,8 +183,8 @@ e ninguém morreu. No Android, o modo padrão parou em 32\,711~MiB, quando o pro
 65\,530 áreas mapeadas (\texttt{max\_map\_count}), sem nenhuma morte. Ao ativar o modo~2, o sistema deixou de
 conseguir criar processos: até o \texttt{adb shell} falhava em \texttt{fork}, porque o
 \texttt{Committed\_AS} (78~GB) já excedia o \texttt{CommitLimit} (5~GB). O comportamento do Linux foi
-idêntico em x86\_64 (Ubuntu 24.04, kernel 6.8, 2~GB), o que indica que as diferenças observadas se devem à
-política do sistema, não à arquitetura.
+idêntico em x86\_64 (Ubuntu 24.04, kernel 6.8, 2~GB), o que reforça a hipótese de que as diferenças observadas
+estão predominantemente associadas à política do sistema, e não à arquitetura.
 
 \section{Discussão}
 \textbf{O mecanismo é o mesmo.} O experimento com vítimas em adj~900 no Linux reproduziu, com o próprio
@@ -216,12 +217,13 @@ desgaste~\cite{zram}; o zRAM troca CPU por espaço, sem escrita no armazenamento
 o Android desativa a leitura antecipada do \emph{swap} (\texttt{page-cluster}=0, uma página por
 vez~\cite{vmsysctl}), o que faz sentido quando ler do \emph{swap} é descomprimir RAM, e não buscar em disco.
 O E2 mostra que o \emph{overcommit} sempre aceito não é um descuido: com 200~GB prometidos em repouso, a
-contabilidade estrita do modo~2 impede o próprio sistema de criar processos. No Android, o limite prático
-de uma alocação passa a ser o número de mapeamentos, e não a memória.
+contabilidade estrita do modo~2 impede o próprio sistema de criar processos. No E2, o limite de alocação no
+Android foi o número de mapeamentos virtuais, atingido antes do esgotamento da memória.
 
 \section{Conclusão e limitações}
 Linux e Android compartilham o mecanismo de gerência de memória do kernel, mas o configuram com políticas
-opostas: o Linux de servidor adia a morte de processos até o último momento e decide por consumo; o Android
+opostas: o Linux de servidor adia a morte de processos até o último momento e escolhe a vítima pelo consumo de memória e pelos
+ajustes de prioridade; o Android
 mata cedo, em espaço de usuário, por importância para o usuário, apoiado em zRAM e em \emph{overcommit}
 irrestrito. Cada escolha é coerente com o contexto: preservar trabalho num servidor e preservar
 a fluidez do aplicativo em uso num celular. Os tutoriais também mostraram que a implementação evolui sob a
@@ -234,7 +236,7 @@ versões diferentes (6.8 e 6.12); e apenas três repetições por experimento. A
 entre as configurações completas de cada sistema: o zRAM e a arquitetura foram isolados, mas outras
 diferenças (marcas d'água, versão do kernel) não.
 
-\small
+\footnotesize
 \begin{thebibliography}{99}
 \setlength{\itemsep}{0pt}
 
