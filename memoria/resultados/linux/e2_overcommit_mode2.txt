@@ -1,0 +1,12 @@
+CommitLimit:     1006916 kB
+Committed_AS:     241856 kB
+malloc falhou apos 715 MiB (Cannot allocate memory)
+4085 ms 715 MiB malloc falhou apos 715 MiB 
+0
+malloc falhou apos 712 MiB (Cannot allocate memory)
+4018 ms 715 MiB malloc falhou apos 715 MiB 
+0
+malloc falhou apos 714 MiB (Cannot allocate memory)
+4084 ms 714 MiB malloc falhou apos 714 MiB 
+0
+0

@@ -1,0 +1,4 @@
+pid oom_score oom_score_adj rss_kB comando
+2828 1368 900 307924 ./oom_test 300 
+2829 1368 900 307924 ./oom_test 300 
+2830 1368 900 307920 ./oom_test 300 

@@ -1,0 +1,4 @@
+pid oom_score oom_score_adj rss_kB comando
+1815 768 0 307924 ./oom_test 300 
+1816 768 0 307924 ./oom_test 300 
+1817 768 0 307928 ./oom_test 300 

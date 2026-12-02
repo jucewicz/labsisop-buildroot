@@ -1,0 +1,23 @@
+== sistema
+Linux linuxmem 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+pagina: 4096
+MemTotal:        2013836 kB
+SwapTotal:             0 kB
+CommitLimit:     1006916 kB
+== swap
+Filename				Type		Size		Used		Priority
+== /proc/sys/vm
+/proc/sys/vm/overcommit_memory       0 
+/proc/sys/vm/overcommit_ratio        50 
+/proc/sys/vm/overcommit_kbytes       0 
+/proc/sys/vm/swappiness              60 
+/proc/sys/vm/min_free_kbytes         45056 
+/proc/sys/vm/watermark_scale_factor  10 
+/proc/sys/vm/max_map_count           1048576 
+/proc/sys/vm/oom_kill_allocating_task 0 
+/proc/sys/vm/panic_on_oom            0 
+/proc/sys/vm/page-cluster            3 
+== zram
+== PSI de memoria
+some avg10=0.00 avg60=0.00 avg300=0.00 total=2208
+full avg10=0.00 avg60=0.00 avg300=0.00 total=2208

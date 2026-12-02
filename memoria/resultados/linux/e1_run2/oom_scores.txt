@@ -1,0 +1,4 @@
+pid oom_score oom_score_adj rss_kB comando
+1986 768 0 307920 ./oom_test 300 
+1987 768 0 307924 ./oom_test 300 
+1988 768 0 307924 ./oom_test 300 

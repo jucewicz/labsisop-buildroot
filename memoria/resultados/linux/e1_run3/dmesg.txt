@@ -1,0 +1,99 @@
+[  569.297144] systemd-network invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+[  569.297263] CPU: 0 PID: 660 Comm: systemd-network Not tainted 6.8.0-147-generic #147-Ubuntu
+[  569.297289] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[  569.297304] Call Trace:
+[  569.297327]  <TASK>
+[  569.297425]  dump_stack_lvl+0x76/0xa0
+[  569.297464]  dump_stack+0x10/0x20
+[  569.297479]  dump_header+0x49/0x210
+[  569.297498]  oom_kill_process+0x118/0x280
+[  569.297512]  ? oom_evaluate_task+0x143/0x1e0
+[  569.297529]  out_of_memory+0x103/0x350
+[  569.297545]  __alloc_pages_may_oom+0x10c/0x1d0
+[  569.297565]  __alloc_pages_slowpath.constprop.0+0x4d9/0xa70
+[  569.297595]  __alloc_pages+0x31f/0x350
+[  569.297616]  alloc_pages_mpol+0x91/0x210
+[  569.297634]  alloc_pages+0x5b/0xd0
+[  569.297648]  folio_alloc+0x15/0x40
+[  569.297661]  filemap_alloc_folio+0xf4/0x100
+[  569.297679]  __filemap_get_folio+0x199/0x2e0
+[  569.297698]  filemap_fault+0x15c/0x8e0
+[  569.297712]  ? update_load_avg+0x82/0x850
+[  569.297733]  __do_fault+0x3d/0x190
+[  569.297750]  do_read_fault+0x133/0x200
+[  569.297799]  do_fault+0xf0/0x260
+[  569.297818]  handle_pte_fault+0x114/0x1d0
+[  569.297827]  __handle_mm_fault+0x654/0x790
+[  569.297827]  handle_mm_fault+0x18a/0x380
+[  569.297827]  do_user_addr_fault+0x169/0x670
+[  569.297827]  exc_page_fault+0x83/0x1b0
+[  569.297827]  asm_exc_page_fault+0x27/0x30
+[  569.297827] RIP: 0033:0x7d2b5edeeb9b
+[  569.297827] Code: Unable to access opcode bytes at 0x7d2b5edeeb71.
+[  569.297827] RSP: 002b:00007ffe0e681b00 EFLAGS: 00000247
+[  569.297827] RAX: d90ffbb78fd23684 RBX: 000059c71427ed26 RCX: ee6bc3a92275f4a4
+[  569.297827] RDX: 00007d2b5ef1da80 RSI: 0000000000000000 RDI: 000059c71427ed26
+[  569.297827] RBP: 00007ffe0e681b30 R08: 0000000000000006 R09: 0000000000000000
+[  569.297827] R10: b7d32ef23809bffd R11: 0000000000000000 R12: 00007ffe0e681b70
+[  569.297827] R13: 000059c71427ed2c R14: 0000000000000006 R15: 0000000000000000
+[  569.297827]  </TASK>
+[  569.298338] Mem-Info:
+[  569.298361] active_anon:10651 inactive_anon:452922 isolated_anon:0
+                active_file:0 inactive_file:53 isolated_file:0
+                unevictable:6823 dirty:0 writeback:0
+                slab_reclaimable:2272 slab_unreclaimable:10713
+                mapped:2207 shmem:244 pagetables:1466
+                sec_pagetables:0 bounce:0
+                kernel_misc_reclaimable:0
+                free:13040 free_pcp:464 free_cma:0
+[  569.298400] Node 0 active_anon:42604kB inactive_anon:1811688kB active_file:0kB inactive_file:212kB unevictable:27292kB isolated(anon):0kB isolated(file):0kB mapped:8828kB dirty:0kB writeback:0kB shmem:976kB shmem_thp:0kB shmem_pmdmapped:0kB anon_thp:0kB writeback_tmp:0kB kernel_stack:2096kB pagetables:5864kB sec_pagetables:0kB all_unreclaimable? yes
+[  569.298429] Node 0 DMA free:7988kB boost:0kB min:348kB low:432kB high:516kB reserved_highatomic:0KB active_anon:132kB inactive_anon:6824kB active_file:40kB inactive_file:0kB unevictable:0kB writepending:0kB present:15992kB managed:15360kB mlocked:0kB bounce:0kB free_pcp:4kB local_pcp:0kB free_cma:0kB
+[  569.298463] lowmem_reserve[]: 0 1913 1913 1913 1913
+[  569.298503] Node 0 DMA32 free:44172kB boost:0kB min:44704kB low:55880kB high:67056kB reserved_highatomic:0KB active_anon:42472kB inactive_anon:1804864kB active_file:420kB inactive_file:320kB unevictable:27292kB writepending:0kB present:2080616kB managed:1998476kB mlocked:27292kB bounce:0kB free_pcp:1852kB local_pcp:1004kB free_cma:0kB
+[  569.298533] lowmem_reserve[]: 0 0 0 0 0
+[  569.298569] Node 0 DMA: 5*4kB (UM) 2*8kB (UM) 2*16kB (U) 2*32kB (U) 4*64kB (UM) 4*128kB (UM) 2*256kB (U) 1*512kB (U) 2*1024kB (UM) 2*2048kB (UM) 0*4096kB = 8068kB
+[  569.298712] Node 0 DMA32: 776*4kB (UE) 510*8kB (UME) 334*16kB (UME) 71*32kB (UME) 68*64kB (UE) 40*128kB (UE) 11*256kB (UE) 10*512kB (UE) 6*1024kB (UM) 1*2048kB (M) 1*4096kB (M) = 44496kB
+[  569.298901] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+[  569.298914] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+[  569.298925] 2486 total pagecache pages
+[  569.298933] 0 pages in swap cache
+[  569.298941] Free swap  = 0kB
+[  569.298948] Total swap = 0kB
+[  569.298957] 524152 pages RAM
+[  569.298964] 0 pages HighMem/MovableOnly
+[  569.298971] 20693 pages reserved
+[  569.298977] 0 pages hwpoisoned
+[  569.298985] Tasks state (memory values in pages):
+[  569.298992] [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+[  569.299030] [    295]     0   295    12626     1056      256      800         0    94208        0          -250 systemd-journal
+[  569.299055] [    353]     0   353    72240     6752     4608     2144         0   110592        0         -1000 multipathd
+[  569.299072] [    370]     0   370     6494     1265      640      625         0    77824        0         -1000 systemd-udevd
+[  569.299319] [    506]   991   506     5368     1280      512      768         0    86016        0             0 systemd-resolve
+[  569.299343] [    510]   996   510    22759     1024      224      800         0    81920        0             0 systemd-timesyn
+[  569.299359] [    660]   998   660     4753     1024      288      736         0    81920        0             0 systemd-network
+[  569.299376] [    767]     0   767     1807      608       64      544         0    61440        0             0 cron
+[  569.299393] [    768]   101   768     2447     1088      192      896         0    65536        0          -900 dbus-daemon
+[  569.299409] [    772]   989   772    77045     1088      224      864         0    98304        0             0 polkitd
+[  569.299426] [    780]     0   780     4539     1024      224      800         0    86016        0             0 systemd-logind
+[  569.299443] [    782]     0   782   117243     1408      512      896         0   143360        0             0 udisksd
+[  569.299460] [    816]   102   816    55629     1184      352      832         0    77824        0             0 rsyslogd
+[  569.299477] [    866]     0   866    98009     1344      512      832         0   139264        0             0 ModemManager
+[  569.299494] [    871]     0   871     1538      480       32      448         0    57344        0             0 agetty
+[  569.299510] [    878]     0   878    27504     3200     2336      864         0   122880        0             0 unattended-upgr
+[  569.299527] [    914]     0   914     1527      448       32      416         0    53248        0             0 agetty
+[  569.299544] [    944]     0   944     3007      832      256      576         0    65536        0         -1000 sshd
+[  569.299560] [    985]  1000   985     5032     1184      448      736         0    81920        0           100 systemd
+[  569.299583] [    986]  1000   986     5293      688      432      256         0    77824        0           100 (sd-pam)
+[  569.299605] [   1744]     0  1744     3686     1120      416      704         0    73728        0             0 sshd
+[  569.299622] [   1794]  1000  1794     3742      904      456      448         0    73728        0             0 sshd
+[  569.299638] [   1795]  1000  1795     1936      512       64      448         0    53248        0             0 bash
+[  569.299655] [   2126]  1000  2126     4287      928      288      640         0    77824        0             0 sudo
+[  569.299671] [   2127]     0  2127      701      448        0      448         0    45056        0             0 sh
+[  569.299688] [   2130]     0  2130      701      448        0      448         0    53248        0             0 monitor.sh
+[  569.299704] [   2145]     0  2145    77351    76832    76800       32         0   655360        0             0 oom_test
+[  569.299720] [   2146]     0  2146    77351    76768    76768        0         0   659456        0             0 oom_test
+[  569.299737] [   2147]     0  2147    77351    76768    76768        0         0   655360        0             0 oom_test
+[  569.300123] [   2229]     0  2229   224098   222976   222976        0         0  1835008        0             0 oom_test
+[  569.300149] [   2251]     0  2251     1524       96        0       96         0    45056        0             0 awk
+[  569.300167] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/user.slice/user-1000.slice/session-11.scope,task=oom_test,pid=2229,uid=0
+[  569.300344] Out of memory: Killed process 2229 (oom_test) total-vm:896392kB, anon-rss:891904kB, file-rss:0kB, shmem-rss:0kB, UID:0 pgtables:1792kB oom_score_adj:0

@@ -1,0 +1,4 @@
+pid oom_score oom_score_adj rss_kB comando
+2145 768 0 307924 ./oom_test 300 
+2146 768 0 307924 ./oom_test 300 
+2147 768 0 307920 ./oom_test 300 
