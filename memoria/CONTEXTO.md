@@ -73,7 +73,9 @@ Ambiente: VM QEMU (sem KVM) com **Ubuntu 24.04, kernel 6.8.0-147, x86_64, 2 GB, 
 
 ## 6. O que falta fazer (Opção B, escolhida pelo aluno)
 
-O ideal: Linux e Android **no mesmo Mac M5, ambos ARM64, ambos com 2 GB**. O x86_64 acima vira verificação de consistência.
+O ideal: Linux e Android **no mesmo Mac M5, ambos ARM64, ambos com 2 GB**.
+
+**Decisão sobre o x86_64:** a comparação do artigo é só **Linux ARM64 × Android ARM64** (tabelas e gráficos). O x86_64 aparece apenas como verificação de consistência: uma frase na Metodologia ("os experimentos do Linux também foram executados em x86_64...") e uma nos Resultados (se o comportamento for igual, isso indica que as diferenças vêm da política, não da arquitetura; se for diferente, vira uma frase de discussão). O Buildroot/QEMU (i386, kernel 4.13) aparece só como o ambiente dos tutoriais, sem entrar na comparação.
 
 ### 6.1 Linux ARM64 (VM Ubuntu no VMware Fusion)
 
